@@ -4,6 +4,7 @@ This folder is a complete website. It needs no database and no plugins.
 
 WHAT IS HERE
   index.html          the page itself — ALWAYS replace your old copy with this one
+  sell-your-car/      the Sell or Trade Your Car page — copy the whole folder in
   assets/             photos and documents this build actually packed
   {VIN}/index.html    22 folder(s), one per vehicle with a VIN —
                       each opens straight to that vehicle, e.g. yoursite.com/1FT.../

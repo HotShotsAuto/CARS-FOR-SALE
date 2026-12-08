@@ -1,0 +1,1900 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="https://www.google.com/s2/favicons?sz=64&amp;domain=hotshotsauto.com">
+    <title>Sell or Trade Your Car | HotShots Automotive</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      * { box-sizing: border-box; }
+      :root {
+        color-scheme: light;
+        --ink: #0D0E10;
+        --ink-soft: #4A4D54;
+        --label: #797D86;
+        --body: #0D0E10;
+        --bg: #EEEEF0;
+        --bg-alt: #E2E2E6;
+        --bg-soft: #F7F7F8;
+        --card: #FFFFFF;
+        --line: #D9D9DE;
+        --line-strong: #797D86;
+        --black: #0B0C0E;
+        --btn: #15161A;
+        --btn-hover: #26282E;
+        --cream: #F0EAD9;
+        --gold: #C6A473;
+        --bronze: #B3905C;
+        --bronze-dark: #8A6220;
+        --check-bg: #393024;
+        --ok: #1F5C42;
+        --ok-bg: #E6EFE9;
+        --warn: #6B5320;
+        --warn-bg: #F5EFE3;
+        --flag: #7A5A1F;
+        --flag-bg: #F5EFE3;
+        --slate: #262C32;
+        --shadow: 0 1px 4px rgba(11,12,14,.07), 0 4px 14px rgba(11,12,14,.05);
+        --radius: 6px;
+        --serif: Georgia, "Playfair Display", "Times New Roman", Times, serif;
+        --sans: Arial, Helvetica, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: var(--sans);
+        color: var(--body);
+        background: var(--bg);
+        line-height: 1.55;
+      }
+      h1, h2, h3 { color: var(--ink); line-height: 1.2; margin: 0; font-family: var(--serif); font-weight: 700; letter-spacing: normal; }
+      a { color: var(--ink); text-decoration-color: var(--bronze); text-underline-offset: 3px; }
+      a:hover { color: var(--bronze-dark); }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+      /* Top bar — matches hotshotsauto.github.io header */
+      .topbar { background: var(--black); color: var(--cream); border-bottom: 3px solid var(--gold); }
+      .topbar-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0 12px; flex-wrap: wrap; }
+      .brand-wrap { display: flex; flex-direction: column; gap: 1px; }
+      .brand { font-family: var(--serif); font-size: 1.45rem; font-weight: 700; color: var(--cream); letter-spacing: normal; text-decoration: none; line-height: 1.15; }
+      .brand:hover { color: var(--cream); }
+      .brand span { color: var(--cream); }
+      .brand small, .brand-tag { display: block; font-family: var(--sans); font-size: .78rem; font-weight: 400; letter-spacing: normal; text-transform: none; color: #C9C4B4; margin-top: 2px; }
+      .topbar-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+      .topbar .phone { font-weight: 700; color: var(--cream); text-decoration: none; font-size: 1.08rem; padding: 8px 4px; font-family: var(--sans); }
+      .topbar .phone:hover { color: var(--gold); }
+      .topbar .hdr-btn { display: inline-block; background: transparent; color: var(--cream); border: 1px solid #6B6E75; border-radius: 4px; padding: 8px 16px; font-size: .9rem; font-weight: 600; text-decoration: none; min-height: 2.25rem; line-height: 1.4; }
+      .topbar .hdr-btn:hover { border-color: var(--gold); color: var(--gold); }
+      .service-strip { border-top: 1px solid #26282E; padding: 9px 0 11px; }
+      .service-strip-in { display: flex; gap: 8px 22px; flex-wrap: wrap; font-size: .82rem; color: #D8D2C0; }
+      .service-strip span { display: inline-flex; align-items: center; gap: 7px; }
+      .service-strip .chk { display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; border-radius: 50%; background: var(--check-bg); color: var(--gold); font-size: .68rem; font-weight: 800; flex: none; border: 1px solid #55482E; }
+
+      /* Hero */
+      .hero { background: var(--card); border-bottom: 1px solid var(--line); padding: 52px 0 44px; text-align: center; }
+      .hero h1 { font-size: clamp(2.1rem, 6vw, 3.2rem); font-weight: 700; }
+      .hero h1::after { content: ""; display: block; width: 64px; height: 3px; background: var(--gold); margin: 18px auto 0; border-radius: 2px; }
+      .hero p.lede { font-size: clamp(1.02rem, 2.6vw, 1.22rem); color: var(--ink-soft); max-width: 640px; margin: 16px auto 0; }
+      .hero .cta { margin-top: 26px; }
+      .hero-points { display: flex; justify-content: center; gap: 10px 28px; flex-wrap: wrap; margin-top: 28px; font-weight: 600; color: var(--ink); font-size: .97rem; }
+      .hero-points span::before { content: "✓"; color: var(--ok); font-weight: 800; margin-right: 7px; }
+
+      .btn-yellow {
+        display: inline-block; background: var(--btn); color: #FFFFFF;
+        font-family: var(--sans); font-weight: 700; font-size: 1.02rem; border: 1px solid var(--btn); border-radius: 6px;
+        padding: 13px 36px; cursor: pointer; text-decoration: none; min-height: 3rem;
+        transition: background .15s ease, border-color .15s ease;
+      }
+      .btn-yellow:hover:not(:disabled) { background: var(--btn-hover); border-color: var(--btn-hover); color: #FFFFFF; }
+      .btn-yellow:disabled { background: #9A9DA3; border-color: #9A9DA3; color: #FFFFFF; opacity: .75; cursor: not-allowed; }
+      .btn-ghost {
+        display: inline-block; background: #FFFFFF; color: var(--ink);
+        font-family: var(--sans); font-weight: 700; font-size: 1rem; border: 1.5px solid var(--ink); border-radius: 6px;
+        padding: 11px 28px; cursor: pointer; text-decoration: none; min-height: 3rem;
+      }
+      .btn-ghost:hover { background: var(--bg-soft); color: var(--ink); }
+
+      /* How it works */
+      .how { padding: 48px 0 8px; }
+      .how h2, .section h2 { font-size: 1.75rem; font-weight: 700; text-align: center; }
+      .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 26px; }
+      .how-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 22px; box-shadow: var(--shadow); }
+      .how-card .num { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: var(--btn); color: var(--cream); font-family: var(--serif); font-weight: 700; font-size: 1.1rem; margin-bottom: 12px; }
+      .how-card h3 { font-size: 1.14rem; margin-bottom: 6px; }
+      .how-card p { margin: 0; color: var(--ink-soft); font-size: .97rem; }
+
+      /* Wizard */
+      .wizard { padding: 44px 0 20px; }
+      .progress { display: flex; gap: 6px; max-width: 760px; margin: 0 auto 8px; }
+      .progress .seg { flex: 1; text-align: center; font-size: .8rem; font-weight: 700; color: var(--label); padding-bottom: 8px; border-bottom: 4px solid var(--line); }
+      .progress .seg.active { color: var(--ink); border-bottom-color: var(--bronze); }
+      .progress .seg.done { color: var(--ink); border-bottom-color: var(--btn); }
+      .panel { max-width: 760px; margin: 26px auto 0; background: var(--card); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); padding: 34px 34px 30px; }
+      .panel[hidden] { display: none; }
+      .panel h2 { font-size: clamp(1.55rem, 4.5vw, 2.05rem); font-weight: 700; text-align: center; }
+      .panel .sub { text-align: center; color: var(--ink-soft); margin: 10px auto 0; max-width: 520px; }
+      .step-tag { text-align: center; font-weight: 700; color: var(--bronze-dark); font-size: .88rem; letter-spacing: normal; text-transform: none; margin-bottom: 8px; font-family: var(--sans); }
+
+      /* Tabs — filter-chip style like the inventory site */
+      .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 26px 0 22px; }
+      .tabs button { flex: 1 1 auto; background: #FFFFFF; border: 1px solid var(--line); border-radius: 999px; font-family: var(--sans); font-size: .96rem; font-weight: 600; color: var(--ink); padding: 10px 16px; cursor: pointer; min-height: 2.75rem; white-space: nowrap; }
+      .tabs button[aria-selected="true"] { background: var(--btn); border-color: var(--btn); color: #FFFFFF; font-weight: 700; box-shadow: none; }
+      .tabpane[hidden] { display: none; }
+
+      label.f-label { display: block; font-weight: 700; color: var(--ink); margin: 18px 0 6px; font-size: .97rem; font-family: var(--sans); }
+      label.f-label:first-of-type { margin-top: 0; }
+      .helper { font-size: .88rem; color: var(--ink-soft); margin: 4px 0 0; }
+      input[type="text"], input[type="email"], input[type="tel"], input[type="number"], select, textarea {
+        width: 100%; padding: 12px 14px; font-size: 1.02rem; border: 1.5px solid var(--line);
+        border-radius: 6px; background: #FFFFFF; color: var(--body); font-family: var(--sans);
+      }
+      textarea { min-height: 84px; resize: vertical; }
+      input:focus, select:focus, textarea:focus { outline: 3px solid rgba(198, 164, 115, .45); border-color: var(--bronze); }
+      .vin-input { text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+      .decode-ok { display: none; margin-top: 12px; background: var(--ok-bg); color: var(--ok); border: 1px solid #B9D2C2; border-radius: 6px; padding: 12px 14px; font-weight: 700; }
+      .decode-ok.show { display: block; }
+      .decode-ok .decode-title { font-size: 1.06rem; font-family: var(--serif); color: var(--ink); }
+      .decode-details { font-weight: 500; font-size: .92rem; margin-top: 6px; line-height: 1.45; color: var(--ink-soft); }
+      .decode-loading { margin-top: 12px; background: var(--bg-alt); border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; font-weight: 700; color: var(--ink); }
+      .decode-error { margin-top: 12px; background: var(--flag-bg); color: var(--flag); border: 1px solid var(--gold); border-radius: 6px; padding: 12px 14px; font-weight: 600; }
+      .decode-error[hidden] { display: none; }
+      .decode-fallback-btn { margin-top: 10px; background: #FFFFFF; border: 1.5px solid var(--ink); color: var(--ink); font-weight: 700; border-radius: 6px; padding: 9px 20px; cursor: pointer; min-height: 2.75rem; font-family: var(--sans); }
+      .decode-fallback-btn:hover { background: var(--bg-soft); }
+      .plate-note { margin-top: 14px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; font-size: .93rem; color: var(--ink-soft); }
+      .plate-note strong { color: var(--ink); }
+      .decoded-box { margin-top: 14px; background: var(--ok-bg); border: 1px solid #B9D2C2; border-radius: 6px; padding: 12px 14px; font-size: .94rem; color: var(--ink-soft); }
+      .decoded-box[hidden] { display: none; }
+      .decoded-box strong { color: var(--ok); }
+      .field-error { display: none; color: var(--flag); font-size: .9rem; font-weight: 700; margin-top: 6px; }
+      .field-error.show { display: block; }
+      .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+      .panel-actions { margin-top: 30px; text-align: center; }
+      .panel-actions .btn-yellow { width: 100%; max-width: 420px; }
+      .back-link { display: inline-block; margin-top: 14px; background: none; border: none; color: var(--ink); font-weight: 700; cursor: pointer; font-size: .98rem; padding: 10px 16px; text-decoration: underline; text-decoration-color: var(--bronze); text-underline-offset: 3px; font-family: var(--sans); }
+
+      /* Vehicle summary card */
+      .veh-summary { display: flex; justify-content: space-between; align-items: center; gap: 14px; background: var(--bg-alt); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 8px; flex-wrap: wrap; }
+      .veh-summary .v-name { font-family: var(--serif); font-weight: 700; color: var(--ink); font-size: 1.12rem; }
+      .veh-summary .v-vin { font-size: .88rem; color: var(--ink-soft); word-break: break-all; }
+      .veh-summary button { background: none; border: none; color: var(--ink); font-weight: 700; cursor: pointer; padding: 10px 8px; font-size: .95rem; text-decoration: underline; text-decoration-color: var(--bronze); text-underline-offset: 3px; font-family: var(--sans); }
+
+      fieldset { border: none; padding: 0; margin: 22px 0 0; }
+      legend, .group-title { font-weight: 700; color: var(--ink); font-size: 1.05rem; margin-bottom: 4px; padding: 0; font-family: var(--serif); }
+      .group-head { border-top: 1px solid var(--line); padding-top: 22px; margin-top: 26px; }
+      .group-head .group-title { font-size: 1.18rem; }
+      .radio-list, .check-list { display: grid; gap: 8px; margin-top: 8px; }
+      .radio-list label, .check-list label {
+        display: flex; align-items: center; gap: 12px; border: 1.5px solid var(--line);
+        border-radius: 6px; padding: 12px 14px; cursor: pointer; font-size: 1rem; min-height: 3rem; background: #FFFFFF; font-family: var(--sans);
+      }
+      .radio-list label:has(input:checked), .check-list label:has(input:checked) { border-color: var(--btn); background: var(--bg-soft); font-weight: 600; box-shadow: inset 3px 0 0 var(--gold); }
+      .radio-list input, .check-list input { width: 20px; height: 20px; accent-color: var(--btn); flex: none; }
+      details.standard { margin-top: 12px; border: 1px solid var(--line); border-radius: 6px; padding: 4px 14px; background: #FFFFFF; }
+      details.standard summary { cursor: pointer; font-weight: 700; color: var(--ink); padding: 10px 0; font-family: var(--sans); }
+      details.standard ul { margin: 4px 0 12px; padding-left: 20px; color: var(--ink-soft); columns: 2; }
+
+      /* Yes/No questions */
+      .yn-q { padding: 16px 0 4px; border-bottom: 1px solid var(--line); }
+      .yn-q:last-child { border-bottom: none; }
+      .yn-q .q-text { font-weight: 600; color: var(--ink); margin-bottom: 10px; }
+      .yn-toggle { display: inline-flex; border: 1.5px solid var(--line-strong); border-radius: 999px; overflow: hidden; background: #FFFFFF; }
+      .yn-toggle button { border: none; background: #FFFFFF; color: var(--ink-soft); font-weight: 700; padding: 10px 30px; cursor: pointer; font-size: .98rem; min-height: 2.75rem; font-family: var(--sans); }
+      .yn-toggle button.sel-yes { background: var(--warn-bg); color: var(--warn); box-shadow: inset 0 0 0 2px var(--bronze); }
+      .yn-toggle button.sel-no { background: var(--ok-bg); color: var(--ok); box-shadow: inset 0 0 0 2px var(--ok); }
+      .yn-extra { margin-top: 12px; }
+      .yn-extra[hidden] { display: none; }
+      .yn-missing { outline: 3px solid var(--bronze); border-radius: 999px; }
+
+      /* Photos */
+      .photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 24px; }
+      .photo-card { border: 1.5px dashed #B9BBC0; border-radius: var(--radius); padding: 16px; text-align: center; background: var(--bg-soft); }
+      .photo-card.has-photo { border-style: solid; border-color: var(--ok); background: #FFFFFF; }
+      .photo-card h3 { font-size: 1.02rem; margin-bottom: 4px; }
+      .photo-card p { font-size: .86rem; color: var(--ink-soft); margin: 0 0 12px; }
+      .badge-req { display: inline-block; background: var(--slate); color: #FFFFFF; font-family: var(--sans); font-size: .68rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border-radius: 999px; padding: 3px 9px; vertical-align: middle; margin-left: 6px; }
+      .badge-opt { display: inline-block; background: var(--slate); color: #FFFFFF; font-family: var(--sans); font-size: .68rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border-radius: 999px; padding: 3px 9px; vertical-align: middle; margin-left: 6px; opacity: .85; }
+      .photo-card .add-btn { display: inline-block; background: #FFFFFF; border: 1.5px solid var(--ink); color: var(--ink); font-weight: 700; border-radius: 6px; padding: 9px 22px; cursor: pointer; font-size: .95rem; min-height: 2.75rem; line-height: 1.6; font-family: var(--sans); }
+      .photo-card .add-btn:hover { background: var(--bg-soft); }
+      .photo-card img.thumb { display: none; width: 100%; height: 110px; object-fit: cover; border-radius: 4px; margin-bottom: 10px; }
+      .photo-card.has-photo img.thumb { display: block; }
+      .photo-card .file-name { display: none; font-size: .8rem; color: var(--ok); font-weight: 700; margin-top: 8px; word-break: break-all; }
+      .photo-card.has-photo .file-name { display: block; }
+      .photo-count { text-align: center; font-weight: 700; color: var(--ink); margin-top: 18px; background: var(--slate); color: #FFFFFF; display: table; margin-left: auto; margin-right: auto; padding: 6px 18px; border-radius: 999px; font-size: .92rem; }
+      .photo-status { display: none; font-size: .82rem; font-weight: 700; margin-top: 8px; }
+      .photo-status.show { display: block; }
+      .photo-status.up { color: var(--bronze-dark); }
+      .photo-status.ok { color: var(--ok); }
+      .photo-status.bad { color: var(--flag); }
+
+      /* Admin / going-live note */
+      .admin-note { max-width: 760px; margin: 40px auto 0; border: 1.5px dashed var(--line-strong); border-radius: var(--radius); padding: 20px 22px; background: #FFFFFF; }
+      .admin-note h2 { font-size: 1.08rem; text-align: left; margin-bottom: 8px; }
+      .admin-note p { margin: 0 0 8px; font-size: .93rem; color: var(--ink-soft); }
+      .admin-note p:last-child { margin-bottom: 0; }
+      .admin-note code { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; font-size: .85em; color: var(--ink); }
+
+      /* Intent cards */
+      .intent-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 10px; }
+      .intent-grid label { border: 1.5px solid var(--line); border-radius: var(--radius); padding: 18px 12px; text-align: center; cursor: pointer; font-weight: 700; color: var(--ink); min-height: 3rem; background: #FFFFFF; font-family: var(--sans); position: relative; }
+      .intent-grid label small { display: block; font-weight: 400; color: var(--ink-soft); margin-top: 4px; font-size: .85rem; }
+      .intent-grid input { position: absolute; opacity: 0; pointer-events: none; }
+      .intent-grid label:has(input:checked) { border-color: var(--btn); background: var(--bg-soft); box-shadow: inset 0 -4px 0 var(--gold); }
+      .consent { display: flex; gap: 12px; align-items: flex-start; margin-top: 20px; font-size: .92rem; color: var(--ink-soft); }
+      .consent input { width: 22px; height: 22px; flex: none; accent-color: var(--btn); margin-top: 2px; }
+
+      /* Payoff explainer */
+      .payoff-explain { margin-top: 20px; border: 1.5px solid var(--gold); border-radius: var(--radius); background: #FAF6EC; padding: 22px; text-align: left; }
+      .payoff-explain h3 { font-size: 1.14rem; margin-bottom: 8px; }
+      .payoff-explain h4 { color: var(--ink); font-size: 1rem; margin: 18px 0 4px; font-family: var(--serif); }
+      .payoff-explain p { margin: 0 0 8px; font-size: .96rem; color: var(--body); }
+      .payoff-explain p:last-child { margin-bottom: 0; }
+      .payoff-explain .example { background: #FFFFFF; border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 4px; padding: 12px 14px; margin: 8px 0 4px; font-size: .95rem; }
+      .payoff-note-box { max-width: 760px; margin: 18px auto 0; border: 1px solid var(--line); border-top: 4px solid var(--gold); border-radius: var(--radius); background: #FFFFFF; padding: 20px 22px; box-shadow: var(--shadow); }
+      .payoff-note-box h3 { font-size: 1.1rem; margin-bottom: 8px; }
+      .payoff-note-box p { margin: 0 0 8px; color: var(--ink-soft); font-size: .95rem; }
+      .payoff-note-box p:last-child { margin-bottom: 0; }
+      .payoff-note-box strong { color: var(--ink); }
+
+      /* Sections below wizard */
+      .section { padding: 46px 0 6px; }
+      .bring-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; max-width: 760px; margin: 24px auto 0; }
+      .bring-item { display: flex; gap: 14px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+      .bring-item .tick { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--check-bg); color: var(--gold); font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: .95rem; }
+      .bring-item h3 { font-size: 1.04rem; margin-bottom: 3px; }
+      .bring-item p { margin: 0; color: var(--ink-soft); font-size: .93rem; }
+      .faq { max-width: 760px; margin: 24px auto 0; }
+      .faq details { border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 10px; background: var(--card); box-shadow: var(--shadow); }
+      .faq summary { cursor: pointer; font-weight: 700; color: var(--ink); padding: 16px 18px; min-height: 3rem; font-family: var(--serif); font-size: 1.02rem; }
+      .faq details p { margin: 0; padding: 0 18px 14px; color: var(--ink-soft); }
+      .faq details p:last-child { padding-bottom: 18px; }
+
+      footer { margin-top: 56px; background: var(--black); color: var(--cream); padding: 36px 0 30px; border-top: 3px solid var(--gold); }
+      footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+      footer strong { color: var(--cream); font-size: 1.18rem; font-family: var(--serif); }
+      footer a { color: var(--cream); font-weight: 700; text-decoration: none; }
+      footer a:hover { color: var(--gold); }
+      footer p { margin: 4px 0; font-size: .95rem; color: #D8D2C0; }
+      footer .smallprint { width: 100%; border-top: 1px solid #26282E; margin-top: 18px; padding-top: 14px; font-size: .8rem; color: #8E9299; }
+
+      /* Confirmation */
+      .confirm-panel { max-width: 820px; }
+      .confirm-head { text-align: center; }
+      .confirm-head .big-tick { display: inline-flex; width: 62px; height: 62px; border-radius: 50%; background: var(--ok-bg); color: var(--ok); font-size: 2rem; font-weight: 800; align-items: center; justify-content: center; margin-bottom: 14px; border: 1px solid #B9D2C2; }
+      .status-note { border-radius: 6px; padding: 12px 16px; font-weight: 600; margin: 18px 0; text-align: center; }
+      .status-note.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid #B9D2C2; }
+      .status-note.warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--gold); }
+      .summary-box { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-top: 8px; }
+      .summary-box table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+      .summary-box th, .summary-box td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      .summary-box th { width: 34%; color: var(--label); font-weight: 600; background: var(--bg-soft); font-size: .88rem; }
+      .summary-box td { color: var(--ink); font-weight: 600; }
+      .summary-box tr:last-child th, .summary-box tr:last-child td { border-bottom: none; }
+      .summary-box .sec-row td { background: var(--black); color: var(--cream); font-family: var(--serif); font-weight: 700; letter-spacing: normal; font-size: .95rem; text-transform: none; }
+      .flag-yes { color: var(--bronze-dark); font-weight: 800; }
+      .vin-big { font-size: 1.12rem; font-weight: 800; letter-spacing: .04em; color: var(--bronze-dark); word-break: break-all; font-family: var(--sans); }
+      .confirm-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 22px; }
+      .confirm-actions .btn-yellow { padding: 11px 28px !important; }
+      .value-links { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 20px; }
+      .value-links h3 { font-size: 1.06rem; margin-bottom: 8px; }
+      .value-links ul { margin: 0; padding-left: 20px; }
+      .value-links li { margin: 5px 0; }
+      .value-links a { font-weight: 600; }
+
+      @media (max-width: 720px) {
+        .how-grid, .intent-grid { grid-template-columns: 1fr; }
+        .photo-grid, .bring-grid, .row2, .row3 { grid-template-columns: 1fr; }
+        .panel { padding: 26px 20px 24px; }
+        details.standard ul { columns: 1; }
+        .progress .seg { font-size: .68rem; }
+        .summary-box th { width: 42%; }
+        .tabs button { flex: 1 1 30%; }
+        .topbar-in { align-items: flex-start; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+
+    </style>
+  </head>
+  <body>
+<div role="status" style="background:#c6a473;color:#0b0c0e;text-align:center;padding:11px 16px;font:600 15px/1.4 Arial,Helvetica,sans-serif;border-bottom:1px solid rgba(0,0,0,.25)">We&#39;re taking a break from selling cars from 11/23 – 12/08. We&#39;ll be back selling on 12/09.</div>
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <div class="brand-wrap">
+          <a class="brand" href="../">HotShots Automotive</a>
+          <span class="brand-tag">Not your typical car dealer</span>
+        </div>
+        <div class="topbar-actions">
+          <a class="phone" href="tel:+13036171125">(303) 617-1125</a>
+          <a class="hdr-btn" href="../">Browse our inventory</a>
+        </div>
+      </div>
+      <div class="wrap service-strip">
+        <div class="service-strip-in">
+          <span><span class="chk">✓</span> $0 Dealer &amp; Handling fee</span>
+          <span><span class="chk">✓</span> Used car finder service</span>
+          <span><span class="chk">✓</span> Full service repair facility, all makes &amp; models</span>
+          <span><span class="chk">✓</span> Preferred service scheduling</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="wrap">
+          <h1>Sell on your terms</h1>
+          <p class="lede">Get a real offer in minutes from a local shop that actually wants your car. Answer a few questions, add photos, and we will call or email you with a firm number.</p>
+          <div class="cta"><a class="btn-yellow" href="#get-started">Get my offer</a></div>
+          <div class="hero-points">
+            <span>Offer good for 7 days</span>
+            <span>We will buy yours even if you do not buy ours</span>
+            <span>No obligation to sell</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section class="how">
+        <div class="wrap">
+          <h2>How it works</h2>
+          <div class="how-grid">
+            <div class="how-card">
+              <span class="num">1</span>
+              <h3>Get your offer</h3>
+              <p>Tell us about your car below. It takes about 5 minutes, and your offer is good for 7 days or 300 extra miles.</p>
+            </div>
+            <div class="how-card">
+              <span class="num">2</span>
+              <h3>Bring it in, we verify</h3>
+              <p>Stop by the shop in Centennial. We do a quick in-person check to confirm the condition matches what you told us.</p>
+            </div>
+            <div class="how-card">
+              <span class="num">3</span>
+              <h3>Get paid</h3>
+              <p>Accept the offer and we handle the paperwork, including paying off your lender if you still owe on the car. If you have money coming back to you, we pay it as soon as your bank releases the title to us. See the payoff details below.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WIZARD -->
+      <section class="wizard" id="get-started">
+        <div class="wrap">
+          <div class="progress" id="progressBar" aria-hidden="true">
+            <div class="seg active" data-seg="1">1. Your vehicle</div>
+            <div class="seg" data-seg="2">2. About the car</div>
+            <div class="seg" data-seg="3">3. Photos</div>
+            <div class="seg" data-seg="4">4. Your info</div>
+          </div>
+
+          <form id="leadForm" novalidate>
+            <!-- STEP 1: ENTER VEHICLE -->
+            <div class="panel" id="step1">
+              <h2>Let's start with the VIN</h2>
+              <p class="sub">Find it on the driver side dashboard, visible through the windshield, or on the driver door jamb sticker.</p>
+
+              <div class="tabs" role="tablist" aria-label="How to identify your vehicle">
+                <button type="button" role="tab" aria-selected="true" data-tab="vin">VIN</button>
+                <button type="button" role="tab" aria-selected="false" data-tab="plate">License Plate</button>
+                <button type="button" role="tab" aria-selected="false" data-tab="manual">Year / Make / Model</button>
+              </div>
+
+              <div class="tabpane" data-pane="vin">
+                <label class="f-label" for="vinInput">Vehicle Identification Number (VIN)</label>
+                <input type="text" id="vinInput" class="vin-input" maxlength="17" autocomplete="off" placeholder="e.g. 1HGCM82633A004352" />
+                <p class="helper">Enter the full 17-character VIN and we will instantly decode it with the free NHTSA vPIC database — year, make, model, trim, body, drive, transmission and engine auto-fill for you. VINs never contain the letters I, O, or Q.</p>
+                <div class="decode-loading" id="decodeLoading" hidden>Decoding your VIN via NHTSA… please wait a moment.</div>
+                <div class="decode-ok" id="decodeOk"><div class="decode-title" id="decodeOkTitle"></div><div class="decode-details" id="decodeDetails"></div></div>
+                <div class="decode-error" id="decodeError" hidden>
+                  <div id="decodeErrorText"></div>
+                  <button type="button" id="btnManualFallback" class="decode-fallback-btn">Enter vehicle manually instead</button>
+                  <p class="helper" style="margin-top:8px">You are not blocked. Switch to manual entry and continue — HotShots will verify the VIN when they review your submission.</p>
+                </div>
+                <p class="field-error" id="vinError">Please enter a valid 17 character VIN and let it decode before continuing.</p>
+              </div>
+
+              <div class="tabpane" data-pane="plate" hidden>
+                <label class="f-label" for="plateInput">License plate number</label>
+                <input type="text" id="plateInput" class="vin-input" maxlength="10" autocomplete="off" placeholder="Plate number" />
+                <label class="f-label" for="plateState">State</label>
+                <select id="plateState">
+                  <option value="">Select a state</option>
+                </select>
+                <label class="f-label" for="plateVin">VIN (optional, if you know it — gives an instant decode on the VIN tab)</label>
+                <input type="text" id="plateVin" class="vin-input" maxlength="17" autocomplete="off" placeholder="17 character VIN (optional)" />
+                <div class="group-title" style="margin-top:22px">Know your vehicle details?</div>
+                <p class="helper">Add them here and we can start on your offer faster. Everything in this section is optional. Only your plate and state above are required.</p>
+                <div class="row3">
+                  <div>
+                    <label class="f-label" for="plateYear">Year</label>
+                    <select id="plateYear"><option value="">Year</option></select>
+                  </div>
+                  <div>
+                    <label class="f-label" for="plateMake">Make</label>
+                    <input type="text" id="plateMake" placeholder="e.g. Toyota" />
+                  </div>
+                  <div>
+                    <label class="f-label" for="plateModel">Model</label>
+                    <input type="text" id="plateModel" placeholder="e.g. Camry" />
+                  </div>
+                </div>
+                <div class="row2">
+                  <div>
+                    <label class="f-label" for="plateTrim">Trim</label>
+                    <input type="text" id="plateTrim" placeholder="e.g. SE, Limited, Sport" />
+                  </div>
+                  <div>
+                    <label class="f-label" for="plateEngine">Engine</label>
+                    <input type="text" id="plateEngine" placeholder="e.g. 3.5L V6" />
+                  </div>
+                </div>
+                <div class="row2">
+                  <div>
+                    <label class="f-label" for="plateTrans">Transmission</label>
+                    <select id="plateTrans">
+                      <option value="">Select (optional)</option>
+                      <option>Automatic</option>
+                      <option>Manual</option>
+                      <option>CVT</option>
+                      <option>Other</option>
+                      <option>Not sure</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="f-label" for="plateColor">Exterior color</label>
+                    <input type="text" id="plateColor" placeholder="e.g. Silver" />
+                  </div>
+                </div>
+                <div class="plate-note"><strong>About plate lookup:</strong> There is no free public plate-to-VIN decoder, so we do not fake one. Your plate will be verified by HotShots when they review your submission. If you want an instant decode right now, switch to the VIN tab and enter your VIN there.</div>
+                <p class="field-error" id="plateError">Please enter your plate number and state.</p>
+              </div>
+
+              <div class="tabpane" data-pane="manual" hidden>
+                <div class="row3">
+                  <div>
+                    <label class="f-label" for="manYear">Year</label>
+                    <select id="manYear"><option value="">Year</option></select>
+                  </div>
+                  <div>
+                    <label class="f-label" for="manMake">Make</label>
+                    <input type="text" id="manMake" placeholder="e.g. Toyota" />
+                  </div>
+                  <div>
+                    <label class="f-label" for="manModel">Model</label>
+                    <input type="text" id="manModel" placeholder="e.g. Camry" />
+                  </div>
+                </div>
+                <div class="row2">
+                  <div>
+                    <label class="f-label" for="manTrim">Trim</label>
+                    <input type="text" id="manTrim" placeholder="e.g. SE, Limited, Sport" />
+                  </div>
+                  <div>
+                    <label class="f-label" for="manEngine">Engine</label>
+                    <input type="text" id="manEngine" placeholder="e.g. 3.5L V6" />
+                  </div>
+                </div>
+                <div class="row2">
+                  <div>
+                    <label class="f-label" for="manTrans">Transmission</label>
+                    <select id="manTrans">
+                      <option value="">Select (optional)</option>
+                      <option>Automatic</option>
+                      <option>Manual</option>
+                      <option>CVT</option>
+                      <option>Other</option>
+                      <option>Not sure</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="f-label" for="manColor">Exterior color</label>
+                    <input type="text" id="manColor" placeholder="e.g. Silver" />
+                  </div>
+                </div>
+                <p class="helper">Year, make and model are all we need to start. Trim, engine, transmission and color are optional, but the more you can fill in, the more accurate your offer will be.</p>
+                <label class="f-label" for="manVin">VIN (optional, speeds up your offer)</label>
+                <input type="text" id="manVin" class="vin-input" maxlength="17" autocomplete="off" placeholder="17 character VIN" />
+                <p class="helper">Manual entry is marked for HotShots as “Manually entered, VIN not decoded” so they know to verify it by hand.</p>
+                <p class="field-error" id="manualError">Please enter the year, make, and model.</p>
+              </div>
+
+              <fieldset>
+                <legend>Is this your vehicle, titled in your name?</legend>
+                <div class="radio-list" id="ownerRadios">
+                  <label><input type="radio" name="owner" value="Yes, I own this vehicle" /> Yes, I own this vehicle</label>
+                  <label><input type="radio" name="owner" value="No, selling for someone else" /> No, I am selling it for someone else</label>
+                </div>
+                <p class="field-error" id="ownerError">Please tell us if this is your vehicle.</p>
+              </fieldset>
+
+              <div class="panel-actions">
+                <button type="button" class="btn-yellow" id="btnStep1" disabled>Get started</button>
+              </div>
+            </div>
+
+            <!-- STEP 2: TELL US ABOUT THE CAR -->
+            <div class="panel" id="step2" hidden>
+              <h2>Tell us about the car</h2>
+              <div style="height:18px"></div>
+              <div class="veh-summary">
+                <div>
+                  <div class="v-name" id="summaryName">Your vehicle</div>
+                  <div class="v-vin" id="summaryVin"></div>
+                </div>
+                <button type="button" id="changeVehicle">Change vehicle</button>
+              </div>
+              <div class="decoded-box" id="decodedBox" hidden></div>
+
+              <fieldset>
+                <legend>Trim level</legend>
+                <p class="helper">Pick the closest match. Not sure? Choose "Not sure" and we will confirm it from the VIN.</p>
+                <div class="radio-list" id="trimRadios">
+                  <label id="decodedTrimOption" hidden><input type="radio" name="trim" id="decodedTrimRadio" value="" /> <span id="decodedTrimLabel"></span></label>
+                  <label id="customerTrimOption" hidden><input type="radio" name="trim" id="customerTrimRadio" value="" /> <span id="customerTrimLabel"></span></label>
+                  <label><input type="radio" name="trim" value="Base" /> Base</label>
+                  <label><input type="radio" name="trim" value="Mid level" /> Mid level (LE, LT, EX, Sport and similar)</label>
+                  <label><input type="radio" name="trim" value="High level" /> High level (Limited, Touring, Platinum and similar)</label>
+                  <label><input type="radio" name="trim" value="Performance / Luxury" /> Performance or Luxury (SS, GT, Denali, M, AMG and similar)</label>
+                  <label><input type="radio" name="trim" value="Not sure" /> Not sure</label>
+                </div>
+                <p class="field-error" id="trimError">Please pick a trim level.</p>
+              </fieldset>
+
+              <div class="row2">
+                <div>
+                  <label class="f-label" for="driveSel">Drive</label>
+                  <select id="driveSel">
+                    <option value="">Select</option>
+                    <option>Front wheel drive (FWD)</option>
+                    <option>Rear wheel drive (RWD)</option>
+                    <option>All wheel drive (AWD)</option>
+                    <option>Four wheel drive (4WD)</option>
+                    <option>Not sure</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="f-label" for="transSel">Transmission</label>
+                  <select id="transSel">
+                    <option value="">Select</option>
+                    <option>Automatic</option>
+                    <option>Manual</option>
+                    <option>CVT</option>
+                    <option>Single speed (EV)</option>
+                    <option>Not sure</option>
+                  </select>
+                </div>
+              </div>
+              <p class="field-error" id="driveError">Please select the drive and transmission.</p>
+
+              <div class="row2">
+                <div>
+                  <label class="f-label" for="engineInput">Engine</label>
+                  <input type="text" id="engineInput" placeholder="e.g. 3.5L V6" />
+                </div>
+                <div>
+                  <label class="f-label" for="colorInput">Exterior color</label>
+                  <input type="text" id="colorInput" placeholder="e.g. Silver" />
+                </div>
+              </div>
+              <p class="helper">Engine and color help us value the car accurately. If your VIN decoded, the engine is already filled in for you. Please correct anything that looks wrong.</p>
+
+              <fieldset>
+                <legend>Features</legend>
+                <p class="helper">Check everything your car has. These can add real value.</p>
+                <div class="check-list" id="featureChecks">
+                  <label><input type="checkbox" value="Premium wheels" /> Premium wheels</label>
+                  <label><input type="checkbox" value="Leather seats" /> Leather seats</label>
+                  <label><input type="checkbox" value="Navigation system" /> Navigation system</label>
+                  <label><input type="checkbox" value="Panoramic moonroof" /> Panoramic moonroof</label>
+                  <label><input type="checkbox" value="Sunroof / moonroof" /> Sunroof / moonroof</label>
+                  <label><input type="checkbox" value="Heated seats" /> Heated seats</label>
+                  <label><input type="checkbox" value="Cooled seats" /> Cooled seats</label>
+                  <label><input type="checkbox" value="Heated steering wheel" /> Heated steering wheel</label>
+                </div>
+                <details class="standard">
+                  <summary>Show standard features usually included</summary>
+                  <ul>
+                    <li>Air conditioning</li>
+                    <li>Power windows and locks</li>
+                    <li>Bluetooth</li>
+                    <li>Backup camera (2018 and newer)</li>
+                    <li>Cruise control</li>
+                    <li>Keyless entry</li>
+                    <li>Tire pressure monitoring</li>
+                    <li>Stability control</li>
+                  </ul>
+                </details>
+              </fieldset>
+
+              <label class="f-label" for="mileageInput">Mileage</label>
+              <input type="number" id="mileageInput" min="0" max="999999" inputmode="numeric" placeholder="e.g. 84500" />
+              <p class="helper">Read it right off the odometer. A photo of it comes in the next step.</p>
+              <p class="field-error" id="mileageError">Please enter the mileage.</p>
+
+              <div class="group-head">
+                <div class="group-title">History</div>
+              </div>
+              <div id="qHistory"></div>
+
+              <div class="group-head">
+                <div class="group-title">Mechanical</div>
+              </div>
+              <div id="qMechanical"></div>
+
+              <div class="group-head">
+                <div class="group-title">Exterior</div>
+              </div>
+              <div id="qExterior"></div>
+
+              <div class="group-head">
+                <div class="group-title">Interior</div>
+              </div>
+              <div id="qInterior"></div>
+
+              <div class="group-head">
+                <div class="group-title">Other</div>
+              </div>
+              <div id="qOther"></div>
+
+              <div class="panel-actions">
+                <button type="button" class="btn-yellow" id="btnStep2">Continue</button>
+                <br /><button type="button" class="back-link" data-back="1">Back</button>
+              </div>
+            </div>
+
+            <!-- STEP 3: PHOTOS -->
+            <div class="panel" id="step3" hidden>
+              <p class="step-tag">Step 1 of 2: Vehicle photos</p>
+              <h2>Take your photos</h2>
+              <p class="sub">Good photos help us value your car accurately and make your offer firmer. Use your phone, in daylight if you can. Only the odometer photo is required. Photos are sent in their full original quality, exactly as you took them, never compressed or resized.</p>
+              <div class="photo-grid" id="photoGrid"></div>
+              <p class="photo-count" id="photoCount">0 of 18 photos added</p>
+              <label class="f-label" for="otherDetails">Other details (optional)</label>
+              <textarea id="otherDetails" placeholder="Anything else we should know? Recent work, new tires, service records, extras included..."></textarea>
+              <div class="panel-actions">
+                <button type="button" class="btn-yellow" id="btnStep3">Continue</button>
+                <br /><button type="button" class="back-link" data-back="2">Back</button>
+              </div>
+              <p class="field-error" id="photoError" style="text-align:center">Please add the odometer photo so we can verify the mileage.</p>
+            </div>
+
+            <!-- STEP 4: CONTACT / INTENT -->
+            <div class="panel" id="step4" hidden>
+              <p class="step-tag">Step 2 of 2: Your info</p>
+              <h2>Where do we send your offer?</h2>
+              <p class="sub">Dustin reviews every submission personally at HotShots Automotive and will reach out with your number.</p>
+
+              <label class="f-label">What would you like to do?</label>
+              <div class="intent-grid" role="radiogroup" aria-label="Sell or trade">
+                <label><input type="radio" name="intent" value="Sell outright" />Sell it<small>Just sell, no purchase</small></label>
+                <label><input type="radio" name="intent" value="Trade in" />Trade it<small>Toward a car we have</small></label>
+                <label><input type="radio" name="intent" value="Not sure yet" />Not sure<small>Show me the number first</small></label>
+              </div>
+              <p class="field-error" id="intentError">Please choose sell, trade, or not sure.</p>
+
+              <div class="row2">
+                <div>
+                  <label class="f-label" for="firstName">First name</label>
+                  <input type="text" id="firstName" autocomplete="given-name" />
+                </div>
+                <div>
+                  <label class="f-label" for="lastName">Last name</label>
+                  <input type="text" id="lastName" autocomplete="family-name" />
+                </div>
+              </div>
+              <div class="row2">
+                <div>
+                  <label class="f-label" for="phoneInput">Mobile phone</label>
+                  <input type="tel" id="phoneInput" autocomplete="tel" placeholder="303-555-0123" />
+                </div>
+                <div>
+                  <label class="f-label" for="emailInput">Email</label>
+                  <input type="email" id="emailInput" autocomplete="email" placeholder="you@email.com" />
+                </div>
+              </div>
+              <div class="row2">
+                <div>
+                  <label class="f-label" for="zipInput">ZIP code</label>
+                  <input type="text" id="zipInput" inputmode="numeric" maxlength="5" autocomplete="postal-code" />
+                </div>
+                <div>
+                  <label class="f-label" for="contactPref">Best way to reach you</label>
+                  <select id="contactPref">
+                    <option value="">Select</option>
+                    <option>Call</option>
+                    <option>Text</option>
+                    <option>Email</option>
+                  </select>
+                </div>
+              </div>
+              <label class="f-label" for="contactTime">Best time to contact</label>
+              <select id="contactTime">
+                <option value="">Select</option>
+                <option>Morning (8am to 12pm)</option>
+                <option>Afternoon (12pm to 5pm)</option>
+                <option>Evening (5pm to 8pm)</option>
+                <option>Anytime</option>
+              </select>
+              <p class="field-error" id="contactError">Please add your name, a valid phone, a valid email, and ZIP.</p>
+
+              <div class="row2">
+                <div>
+                  <label class="f-label" for="titleStatus">Title status</label>
+                  <select id="titleStatus">
+                    <option value="">Select</option>
+                    <option>Clean title, in hand</option>
+                    <option>Clean title, held by lender</option>
+                    <option>Salvage / rebuilt title</option>
+                    <option>Lien on title</option>
+                    <option>Lost title</option>
+                    <option>Not sure</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="f-label" for="loanStatus">Loan / payoff status</label>
+                  <select id="loanStatus">
+                    <option value="">Select</option>
+                    <option>Paid off, no loan</option>
+                    <option>Still owe on it</option>
+                    <option>Leased</option>
+                    <option>Not sure</option>
+                  </select>
+                </div>
+              </div>
+              <div id="payoffWrap" hidden>
+                <label class="f-label" for="payoffLender">Lender / bank name</label>
+                <input type="text" id="payoffLender" autocomplete="off" placeholder="e.g. Chase, Capital One Auto, your credit union" />
+                <label class="f-label" for="payoffAmt">Approximate payoff amount (optional)</label>
+                <input type="text" id="payoffAmt" inputmode="numeric" placeholder="e.g. 8500" />
+                <p class="helper">A ballpark is fine. At the time of the deal, we contact your lender directly and verify the exact payoff, called a 10-day payoff. All final numbers are based on your lender's verified payoff, not the estimate you enter here.</p>
+
+                <div class="payoff-explain">
+                  <h3>How a payoff works, explained in full</h3>
+                  <p>If you still owe money on your car, please read this part carefully before you come in. We would rather over explain it now than surprise you later.</p>
+
+                  <h4>1. We need a free and clear title before we can pay you anything</h4>
+                  <p>When there is a loan on a vehicle, you do not hold the title. Your bank or lender holds it, and they keep holding it until the loan is paid in full. HotShots Automotive must have a free and clear title, meaning a title with no loan attached to it, before we can make any payment to you. This is not us being difficult. Until the loan is paid off and the title is released, there is no clear title to transfer, and no buyer can legally pay you for the car as if it were yours free and clear. So on every deal with a payoff, the loan gets settled first, and any money owed to you comes after the title is free and clear.</p>
+
+                  <h4>2. If you owe MORE than the car is worth, you pay the difference first</h4>
+                  <p>Sometimes the payoff is higher than the value of the vehicle. That is called negative equity, or being upside down. In that case, the difference has to come from you, and it has to be collected before we make any payoff to your bank. We will not send a payoff to your lender until that difference is in hand, because paying off your loan is what releases the title, and the full payoff amount is what the bank requires to release it.</p>
+                  <p class="example"><strong>Example:</strong> your car is worth $10,000 and your payoff is $12,000. You owe $2,000 more than the car is worth, so you would bring us $2,000. We then pay your lender the full $12,000, the loan is closed, and the title is released free and clear.</p>
+
+                  <h4>3. If you owe LESS than the car is worth, your money comes after we have the title in hand</h4>
+                  <p>If your payoff is lower than the value of the vehicle, the difference is your equity, and it is absolutely your money. Here is the part that surprises people: you do not get that money on the spot the day you drop off the car. We pay off your bank first. Then we have to wait for your bank to process the payoff and release the title to us. HotShots Automotive must receive the physical title in hand before we can pay out your equity.</p>
+                  <p>How long that takes is up to your bank, not us. Every lender has its own normal title processing time. Some release a title in a few days, others take a few weeks, and there is nothing we can do to speed up another bank's process. What we can promise is this: we will keep you updated while we wait, and the moment the title arrives in our hands, we pay you your equity promptly.</p>
+                  <p class="example"><strong>Example:</strong> your car is worth $10,000 and your payoff is $6,000. We pay your lender the $6,000 to close the loan. Your equity is $4,000, and we pay that $4,000 to you as soon as we receive the title in hand from your bank, based on your bank's normal processing time.</p>
+
+                  <h4>One more thing: the numbers get verified</h4>
+                  <p>The payoff amount you enter on this page is an estimate, and that is fine. When we do the deal, we contact your lender directly and get the exact payoff in writing, usually a 10-day payoff figure that includes interest through a set date. The final numbers on your deal are always based on that verified payoff from your lender, never on the estimate entered here. If the verified payoff is different from your estimate, we will show you the lender's numbers and walk through the difference with you before anything is signed.</p>
+                </div>
+              </div>
+              <p class="field-error" id="titleError">Please select the title and loan status.</p>
+
+              <label class="consent">
+                <input type="checkbox" id="textConsent" />
+                <span>Text me about my offer at the mobile number above. Message and data rates may apply. Reply STOP to opt out. This is optional, we can always call or email instead.</span>
+              </label>
+
+              <div class="panel-actions">
+                <button type="submit" class="btn-yellow" id="btnSubmit">Get my offer</button>
+                <br /><button type="button" class="back-link" data-back="3">Back</button>
+              </div>
+              <p class="helper" style="text-align:center; margin-top:14px">Submitting sends your details to HotShots Automotive at dustin@hotshotsauto.com, and your photos in full original quality to the shop's photo folder. No spam, no selling your info.</p>
+            </div>
+          </form>
+
+          <!-- CONFIRMATION -->
+          <div class="panel confirm-panel" id="confirmPanel" hidden>
+            <div class="confirm-head">
+              <span class="big-tick">✓</span>
+              <h2>We got it. Here is what you sent.</h2>
+              <p class="sub">Dustin will review your car and reach out with your offer. Offers are good for 7 days.</p>
+            </div>
+            <div class="status-note ok" id="sendStatus">Your submission is on its way to HotShots Automotive.</div>
+            <div id="summaryMount"></div>
+            <div class="confirm-actions">
+              <button type="button" class="btn-ghost" id="btnCopy">Copy summary</button>
+              <a class="btn-ghost" id="mailtoFallback" href="#">Email it to HotShots instead</a>
+              <a class="btn-yellow" href="tel:+13036171125" style="padding:11px 30px">Call 303-617-1125</a>
+            </div>
+            <div class="value-links">
+              <h3>Value check quick links</h3>
+              <p class="helper">Want to see what the guides say while you wait? Run your car here, then compare with our real offer.</p>
+              <ul>
+                <li><a href="https://www.kbb.com/whats-my-car-worth/" target="_blank" rel="noopener">Kelley Blue Book: What's My Car Worth?</a></li>
+                <li><a href="https://www.carfax.com/value/" target="_blank" rel="noopener">CARFAX History Based Value</a></li>
+                <li><a href="https://www.jdpower.com/cars/" target="_blank" rel="noopener">J.D. Power / NADA vehicle values</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHAT TO BRING -->
+      <section class="section">
+        <div class="wrap">
+          <h2>What to bring when you sell</h2>
+          <div class="bring-grid">
+            <div class="bring-item"><span class="tick">✓</span><div><h3>Valid photo ID</h3><p>A driver license or state ID for everyone listed on the title.</p></div></div>
+            <div class="bring-item"><span class="tick">✓</span><div><h3>Current registration</h3><p>Proof the car is registered, even if it is about to expire.</p></div></div>
+            <div class="bring-item"><span class="tick">✓</span><div><h3>The title, or your lender info</h3><p>If the car is paid off, bring the title. If you still owe on it, bring your lender's name, your loan account number, and your payoff amount if you know it. Everyone named on the title needs to be there with photo ID so the paperwork can be signed.</p></div></div>
+            <div class="bring-item"><span class="tick">✓</span><div><h3>All keys and remotes</h3><p>Every key, fob, and the owner manual if you have it. Missing keys can lower an offer.</p></div></div>
+          </div>
+          <div class="payoff-note-box">
+            <h3>Still owe money on your car? Here is the short version</h3>
+            <p><strong>Free and clear title first.</strong> Your bank holds the title until your loan is paid in full, and HotShots Automotive must have a free and clear title before we can make any payment to you.</p>
+            <p><strong>Owe more than it is worth?</strong> You pay us the difference first, before we pay off your bank. For example, a $12,000 payoff on a $10,000 car means you bring $2,000, and then we pay your lender in full.</p>
+            <p><strong>Owe less than it is worth?</strong> We pay off your bank, but your equity is paid to you only after we receive the physical title in hand from your bank. That timing depends on your bank's normal title processing, which can take days to weeks and is outside our control. We will keep you updated and pay promptly the moment the title arrives.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section">
+        <div class="wrap">
+          <h2>Common questions</h2>
+          <div class="faq">
+            <details>
+              <summary>Do I have to buy a car from you to sell you mine?</summary>
+              <p>No. We will buy yours even if you do not buy ours. If you do want to trade toward something on our lot, we will put the same number toward it.</p>
+            </details>
+            <details>
+              <summary>How long is my offer good for?</summary>
+              <p>7 days or 300 additional miles, whichever comes first, as long as the condition matches what you described and showed in your photos.</p>
+            </details>
+            <details>
+              <summary>What happens if I still owe money on my car?</summary>
+              <p>That is very common, and we handle payoffs all the time. Here is exactly how it works, with nothing left out.</p>
+              <p><strong>First, the free and clear title rule.</strong> When you have a loan, your bank holds the title, not you, and they keep it until the loan is paid in full. HotShots Automotive must have a free and clear title, meaning a title with no loan attached, before we can make any payment to you. So on any deal with a payoff, the loan is settled first, and any money owed to you comes after the title is free and clear.</p>
+              <p><strong>If your payoff is higher than the value of the car</strong> (you owe more than it is worth), the difference comes from you, and we collect it before we make any payoff to your bank. Example: the car is worth $10,000 and your payoff is $12,000, so you bring us the $2,000 difference. We then pay your lender the full $12,000, the loan closes, and the title is released.</p>
+              <p><strong>If your payoff is lower than the value of the car</strong>, the difference is your equity and it is your money, but you do not receive it the same day. We pay off your bank first, and then we must receive the physical title in hand from your bank before we can pay you. How long that takes depends on your bank's normal title processing time. Some banks release a title in a few days, others take a few weeks, and that timing is outside our control. Example: the car is worth $10,000 and your payoff is $6,000, so once the title is in our hands, we pay you the $4,000 difference. We will keep you updated while we wait and pay you promptly as soon as the title arrives.</p>
+              <p><strong>About the numbers:</strong> whatever payoff amount you give us is treated as an estimate. At the time of the deal, we verify the exact payoff directly with your lender (called a 10-day payoff), and the final numbers are always based on the lender's verified payoff, not the estimate.</p>
+            </details>
+            <details>
+              <summary>What if the car does not run, or has damage?</summary>
+              <p>Send it anyway and be straight with us in the questions and photos. We are a full repair shop, so we can fairly value cars that need work, including non-runners.</p>
+            </details>
+            <details>
+              <summary>How and when do I get paid?</summary>
+              <p>If your car is paid off and you have the title in hand, we pay you the same day in most cases, once the in-person check confirms the condition and the title paperwork is signed. If there is a loan payoff involved, your equity is paid after we receive the title in hand from your lender, based on your bank's normal processing time. See "What happens if I still owe money on my car?" above for the full explanation.</p>
+            </details>
+            <details>
+              <summary>Where do I bring the car?</summary>
+              <p>HotShots Automotive, 15035 E Hinsdale Dr, Centennial, CO 80112. We are open Mon to Fri, 8am to 5pm, or by appointment. Call 303-617-1125 to set a time.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div>
+          <strong>HotShots Automotive</strong>
+          <p>15035 E Hinsdale Dr, Centennial, CO 80112</p>
+          <p>Mon to Fri, 8am to 5pm, or by appointment</p>
+        </div>
+        <div>
+          <p><a href="tel:+13036171125">303-617-1125</a></p>
+          <p><a href="https://HotShotsAuto.com" target="_blank" rel="noopener">HotShotsAuto.com</a></p>
+          <p><a href="mailto:dustin@hotshotsauto.com">dustin@hotshotsauto.com</a></p>
+        </div>
+        <div class="smallprint">HotShots Automotive, 15035 E Hinsdale Dr, Centennial, CO 80112. Mon-Fri 8AM - 5PM or by appointment.</div>
+      </div>
+    </footer>
+
+    <script>
+      /* ============================================================
+         CONFIG: form endpoint for submissions.
+         Default posts to FormSubmit for dustin@hotshotsauto.com.
+         To use a different host form handler later, change ONLY this
+         one line to that endpoint URL.
+         ============================================================ */
+      var FORM_ENDPOINT = "https://formsubmit.co/ajax/dustin@hotshotsauto.com";
+      var SHOP_EMAIL = "dustin@hotshotsauto.com";
+
+      /* ============================================================
+         CONFIG: Google Drive photo upload endpoint.
+         Photos are NEVER sent as email attachments (14+ full-res
+         phone photos exceed email limits) and NEVER compressed:
+         each original file is uploaded unmodified to this endpoint
+         (a Google Apps Script web app / host endpoint connected to
+         Dustin's Google Drive). It creates one folder per submission
+         named "[Year Make Model] - [VIN] - [First Last]", saves each
+         photo under its guided slot name plus the original filename,
+         and returns JSON with the folder link ({folderLink: "..."}).
+         Leave as "" until that endpoint is deployed; while empty,
+         the page tells the customer plainly that photos were not
+         uploaded and lists them in a manifest instead.
+         ============================================================ */
+      var DRIVE_UPLOAD_ENDPOINT = "https://script.google.com/macros/s/AKfycbyq9gAQHrVR6fmvJYR0gnWClWEJwzA8mo2hAsnQColOo-L26Trq9v1dshTyHSv57pXR/exec";
+
+      var $ = function (id) { return document.getElementById(id); };
+
+      /* ---------- Step 1: tabs, states, years ---------- */
+      var STATES = ["AL","AK","AZ","AR","CA","CO","CT","DE","DC","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY"];
+      var stateSel = $("plateState");
+      STATES.forEach(function (s) {
+        var o = document.createElement("option");
+        o.value = s; o.textContent = s;
+        if (s === "CO") o.selected = true;
+        stateSel.appendChild(o);
+      });
+      var yearSel = $("manYear");
+      var plateYearSel = $("plateYear");
+      var thisYear = new Date().getFullYear();
+      for (var y = thisYear + 1; y >= 1981; y--) {
+        var yo = document.createElement("option");
+        yo.value = y; yo.textContent = y;
+        yearSel.appendChild(yo);
+        if (plateYearSel) {
+          var po = document.createElement("option");
+          po.value = y; po.textContent = y;
+          plateYearSel.appendChild(po);
+        }
+      }
+
+      var activeTab = "vin";
+      var tabBtns = document.querySelectorAll(".tabs button");
+      function activateTab(name) {
+        activeTab = name;
+        tabBtns.forEach(function (b) { b.setAttribute("aria-selected", b.getAttribute("data-tab") === name ? "true" : "false"); });
+        document.querySelectorAll(".tabpane").forEach(function (p) {
+          p.hidden = p.getAttribute("data-pane") !== activeTab;
+        });
+        validateStep1();
+      }
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () { activateTab(btn.getAttribute("data-tab")); });
+      });
+
+      /* VIN year decode (position 10) - kept as fallback helper */
+      function vinYear(code) {
+        var letters = { A: [1980, 2010], B: [1981, 2011], C: [1982, 2012], D: [1983, 2013], E: [1984, 2014], F: [1985, 2015], G: [1986, 2016], H: [1987, 2017], J: [1988, 2018], K: [1989, 2019], L: [1990, 2020], M: [1991, 2021], N: [1992, 2022], P: [1993, 2023], R: [1994, 2024], S: [1995, 2025], T: [1996, 2026], V: [1997, 2027], W: [1998, 2028], X: [1999, 2029], Y: [2000, 2030] };
+        if (/^[1-9]$/.test(code)) { return 2000 + parseInt(code, 10); }
+        if (letters[code]) { var pair = letters[code]; return pair[1] >= 2010 ? pair[1] : pair[0]; }
+        return null;
+      }
+      function normalizeVin(v) { return (v || "").toUpperCase().replace(/[\s\-]/g, "").trim(); }
+      function cleanVin(v) { return normalizeVin(v); }
+      function validVin(v) { return /^[A-HJ-NPR-Z0-9]{17}$/.test(normalizeVin(v)); }
+      function hasIOQ(v) { return /[IOQ]/.test(normalizeVin(v)); }
+
+      /* --- NHTSA vPIC decode state --- */
+      var decodedVehicle = null;
+      var decodeState = "idle"; /* idle | decoding | success | error | invalid */
+      var decodeErrorMessage = "";
+      var lastDecodedVin = "";
+      var decodeTimer = null;
+      var decodeRequestId = 0;
+
+      function buildEngineString(r) {
+        var parts = [];
+        if (r.DisplacementL) { var dl = parseFloat(r.DisplacementL); parts.push((isNaN(dl) ? r.DisplacementL : dl.toFixed(1)) + "L"); }
+        if (r.EngineModel) parts.push(r.EngineModel);
+        if (r.EngineHP) parts.push(r.EngineHP + " HP");
+        if (r.FuelTypePrimary) parts.push(r.FuelTypePrimary);
+        return parts.join(" • ");
+      }
+      function formatMake(m) {
+        if (!m) return "";
+        var keep = { "BMW": 1, "GMC": 1, "MINI": 1 };
+        if (keep[m]) return m;
+        if (m === m.toUpperCase()) {
+          return m.toLowerCase().replace(/(^|[\s\-])\S/g, function (c) { return c.toUpperCase(); });
+        }
+        return m;
+      }
+      function decodedVehicleName(dv) {
+        if (!dv) return "";
+        return [dv.year, dv.make, dv.model, dv.trimDisplay].filter(function (x) { return !!x; }).join(" ").replace(/\s+/g, " ").trim();
+      }
+      function mapDriveType(driveType) {
+        if (!driveType) return "";
+        var s = String(driveType).toLowerCase();
+        if (s.indexOf("awd") !== -1 || s.indexOf("all wheel") !== -1 || s.indexOf("all-wheel") !== -1) return "All wheel drive (AWD)";
+        if (s.indexOf("4wd") !== -1 || s.indexOf("4x4") !== -1 || s.indexOf("four wheel") !== -1 || s.indexOf("4-wheel") !== -1) return "Four wheel drive (4WD)";
+        if (s.indexOf("fwd") !== -1 || s.indexOf("front wheel") !== -1 || s.indexOf("front-wheel") !== -1) return "Front wheel drive (FWD)";
+        if (s.indexOf("rwd") !== -1 || s.indexOf("rear wheel") !== -1 || s.indexOf("rear-wheel") !== -1) return "Rear wheel drive (RWD)";
+        return "";
+      }
+      function mapTransmission(style, speeds) {
+        if (!style) return "";
+        var s = String(style).toLowerCase();
+        if (s.indexOf("cvt") !== -1 || s.indexOf("continuously variable") !== -1) return "CVT";
+        if (s.indexOf("single") !== -1 || s.indexOf("direct drive") !== -1 || s.indexOf("1-speed") !== -1) return "Single speed (EV)";
+        if (s.indexOf("manual") !== -1 && s.indexOf("automatic") === -1 && s.indexOf("automated") === -1) return "Manual";
+        if (s.indexOf("automatic") !== -1 || s.indexOf("automated") !== -1 || s.indexOf("auto") !== -1) return "Automatic";
+        return "";
+      }
+      function escHtml(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+      function updateDecodeUI() {
+        var loading = $("decodeLoading");
+        var okBox = $("decodeOk");
+        var errBox = $("decodeError");
+        if (loading) loading.hidden = decodeState !== "decoding";
+        if (decodeState === "success" && decodedVehicle) {
+          okBox.classList.add("show");
+          $("decodeOkTitle").textContent = "✓ " + decodedVehicleName(decodedVehicle);
+          var lines = [];
+          if (decodedVehicle.bodyClass) lines.push("Body: " + decodedVehicle.bodyClass);
+          if (decodedVehicle.driveType) lines.push("Drive: " + decodedVehicle.driveType);
+          var transLine = [decodedVehicle.transmissionStyle, decodedVehicle.transmissionSpeeds ? decodedVehicle.transmissionSpeeds + "-speed" : ""].filter(Boolean).join(" ");
+          if (transLine) lines.push("Transmission: " + transLine);
+          if (decodedVehicle.engine) lines.push("Engine: " + decodedVehicle.engine);
+          if (decodedVehicle.fuelTypePrimary && decodedVehicle.engine.indexOf(decodedVehicle.fuelTypePrimary) === -1) lines.push("Fuel: " + decodedVehicle.fuelTypePrimary);
+          lines.push("Decoded via NHTSA vPIC");
+          $("decodeDetails").innerHTML = lines.map(function (l) { return escHtml(l); }).join("<br>");
+          errBox.hidden = true;
+          $("vinError").classList.remove("show");
+        } else if (decodeState === "error" || decodeState === "invalid") {
+          okBox.classList.remove("show");
+          errBox.hidden = false;
+          $("decodeErrorText").textContent = decodeErrorMessage || "That VIN could not be decoded. Double-check all 17 characters and try again, or enter your vehicle manually below.";
+        } else if (decodeState === "decoding") {
+          okBox.classList.remove("show");
+          errBox.hidden = true;
+        } else {
+          okBox.classList.remove("show");
+          errBox.hidden = true;
+        }
+      }
+
+      function applyDecodedToStep2() {
+        var box = $("decodedBox");
+        var trimOpt = $("decodedTrimOption");
+        var trimRadio = $("decodedTrimRadio");
+        var trimLabel = $("decodedTrimLabel");
+        if (decodedVehicle && decodeState === "success") {
+          if (box) {
+            var transLine2 = [decodedVehicle.transmissionStyle, decodedVehicle.transmissionSpeeds ? decodedVehicle.transmissionSpeeds + "-speed" : ""].filter(Boolean).join(" ");
+            box.hidden = false;
+            box.innerHTML = "<strong>VIN decoded via NHTSA:</strong> " + escHtml(decodedVehicleName(decodedVehicle)) +
+              (decodedVehicle.bodyClass ? "<br>Body: " + escHtml(decodedVehicle.bodyClass) : "") +
+              (decodedVehicle.driveType ? "<br>Drive: " + escHtml(decodedVehicle.driveType) : "") +
+              (transLine2 ? "<br>Transmission: " + escHtml(transLine2) : "") +
+              (decodedVehicle.engine ? "<br>Engine: " + escHtml(decodedVehicle.engine) : "");
+          }
+          if (decodedVehicle.trimDisplay) {
+            trimOpt.hidden = false;
+            trimRadio.value = decodedVehicle.trimDisplay;
+            trimLabel.textContent = decodedVehicle.trimDisplay + " — decoded from VIN" + (decodedVehicle.series && decodedVehicle.series !== decodedVehicle.trimDisplay ? " (Series: " + decodedVehicle.series + ")" : "");
+            trimRadio.checked = true;
+          } else {
+            trimOpt.hidden = true;
+            if (trimRadio.checked) trimRadio.checked = false;
+          }
+          var mappedDrive = mapDriveType(decodedVehicle.driveType);
+          if (mappedDrive) $("driveSel").value = mappedDrive;
+          var mappedTrans = mapTransmission(decodedVehicle.transmissionStyle, decodedVehicle.transmissionSpeeds);
+          if (mappedTrans) $("transSel").value = mappedTrans;
+          /* Step 2 Engine field comes from the decode; vPIC has no
+             color, so Exterior color starts blank for the customer. */
+          $("engineInput").value = decodedVehicle.engine || "";
+          $("colorInput").value = "";
+          var custOpt = $("customerTrimOption");
+          if (custOpt) { custOpt.hidden = true; var cr = $("customerTrimRadio"); if (cr && cr.checked) cr.checked = false; }
+        } else {
+          if (box) { box.hidden = true; box.innerHTML = ""; }
+          if (trimOpt) { trimOpt.hidden = true; if (trimRadio.checked) trimRadio.checked = false; }
+        }
+      }
+
+      /* Prefill Step 2 from details the customer typed themselves on
+         the manual tab or the plate tab: their trim becomes a
+         selectable trim radio (same pattern as the decoded trim),
+         transmission maps to the Step 2 select, and the Engine and
+         Exterior color fields carry over. */
+      function applyEnteredDetails(d) {
+        var custOpt = $("customerTrimOption");
+        var custRadio = $("customerTrimRadio");
+        var custLabel = $("customerTrimLabel");
+        if (d.customerTrim) {
+          custOpt.hidden = false;
+          custRadio.value = d.customerTrim;
+          custLabel.textContent = d.customerTrim + " (as you entered it)";
+          custRadio.checked = true;
+        } else {
+          custOpt.hidden = true;
+          if (custRadio.checked) custRadio.checked = false;
+        }
+        $("engineInput").value = d.customerEngine || "";
+        $("colorInput").value = d.color || "";
+        var t = d.customerTransmission || "";
+        if (t === "Automatic" || t === "Manual" || t === "CVT" || t === "Not sure") {
+          $("transSel").value = t;
+        } else if (t === "Other") {
+          $("transSel").value = "";
+        }
+      }
+
+      function decodeVinWithVPIC(vin) {
+        var myId = ++decodeRequestId;
+        decodeState = "decoding";
+        decodedVehicle = null;
+        decodeErrorMessage = "";
+        updateDecodeUI();
+        validateStep1();
+        var url = "https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/" + encodeURIComponent(vin) + "?format=json";
+        fetch(url).then(function (r) {
+          if (!r.ok) throw new Error("NHTSA decoder returned " + r.status);
+          return r.json();
+        }).then(function (data) {
+          if (myId !== decodeRequestId) return;
+          var res = data && data.Results && data.Results[0];
+          if (!res) throw new Error("No decode result returned");
+          var errCodeRaw = String(res.ErrorCode || "").trim();
+          var primaryCode = errCodeRaw.split(",")[0].trim().split(" ")[0].trim();
+          var errText = [res.ErrorText, res.AdditionalErrorText].filter(Boolean).join(" ").trim();
+          if ((primaryCode && primaryCode !== "0") || !res.Make || !res.ModelYear) {
+            decodeState = "error";
+            decodedVehicle = null;
+            decodeErrorMessage = "That VIN could not be decoded" + (errText ? " — " + errText : "") + ". Double-check all 17 characters (VINs never use I, O, or Q) and try again, or enter your vehicle manually — you will not be blocked.";
+            updateDecodeUI();
+            validateStep1();
+            return;
+          }
+          var trimVal = (res.Trim || "").trim();
+          var seriesVal = (res.Series || "").trim();
+          decodedVehicle = {
+            vin: vin,
+            year: String(res.ModelYear || "").trim(),
+            make: formatMake(String(res.Make || "").trim()),
+            model: String(res.Model || "").trim(),
+            trim: trimVal,
+            series: seriesVal,
+            trimDisplay: trimVal || seriesVal || "",
+            bodyClass: String(res.BodyClass || "").trim(),
+            driveType: String(res.DriveType || "").trim(),
+            transmissionStyle: String(res.TransmissionStyle || "").trim(),
+            transmissionSpeeds: String(res.TransmissionSpeeds || "").trim(),
+            engineModel: String(res.EngineModel || "").trim(),
+            engineHP: String(res.EngineHP || "").trim(),
+            displacementL: String(res.DisplacementL || "").trim(),
+            fuelTypePrimary: String(res.FuelTypePrimary || "").trim(),
+            vehicleType: String(res.VehicleType || "").trim(),
+            errorCode: errCodeRaw,
+            engine: ""
+          };
+          decodedVehicle.engine = buildEngineString(decodedVehicle);
+          decodeState = "success";
+          lastDecodedVin = vin;
+          updateDecodeUI();
+          applyDecodedToStep2();
+          validateStep1();
+        }).catch(function () {
+          if (myId !== decodeRequestId) return;
+          decodeState = "error";
+          decodedVehicle = null;
+          decodeErrorMessage = "We could not reach the NHTSA VIN decoder right now (it may be offline or your connection dropped). Your VIN was not decoded. Please try again in a moment, or enter your vehicle manually — you will not be blocked and HotShots will verify it on review.";
+          updateDecodeUI();
+          validateStep1();
+        });
+      }
+
+      var vinInput = $("vinInput");
+      vinInput.addEventListener("input", function () {
+        var normalized = normalizeVin(vinInput.value).slice(0, 17);
+        vinInput.value = normalized;
+        if (decodeTimer) { clearTimeout(decodeTimer); decodeTimer = null; }
+        if (!normalized) {
+          decodeState = "idle"; decodedVehicle = null; decodeErrorMessage = ""; decodeRequestId++; updateDecodeUI(); validateStep1(); return;
+        }
+        if (hasIOQ(normalized)) {
+          decodeState = "invalid"; decodedVehicle = null;
+          decodeErrorMessage = "VINs never contain the letters I, O, or Q — they are skipped so they are not confused with 1 and 0. Check that character: I is usually a 1 and O is usually a 0. Fix it and the decode will run automatically, or enter your vehicle manually.";
+          decodeRequestId++; updateDecodeUI(); validateStep1(); return;
+        }
+        if (normalized.length < 17) {
+          if (decodeState === "success" || decodeState === "error") { decodeState = "idle"; decodedVehicle = null; }
+          updateDecodeUI(); validateStep1(); return;
+        }
+        /* length === 17 */
+        if (!/^[A-HJ-NPR-Z0-9]{17}$/.test(normalized)) {
+          decodeState = "invalid"; decodedVehicle = null;
+          decodeErrorMessage = "That VIN contains characters that are not allowed in a VIN. VINs use only A-Z (except I, O, Q) and 0-9. Check it and try again, or enter your vehicle manually.";
+          updateDecodeUI(); validateStep1(); return;
+        }
+        if (normalized === lastDecodedVin && decodeState === "success") { validateStep1(); return; }
+        decodeState = "decoding"; updateDecodeUI(); validateStep1();
+        decodeTimer = setTimeout(function () { decodeVinWithVPIC(normalized); }, 350);
+      });
+
+      var fallbackBtn = $("btnManualFallback");
+      if (fallbackBtn) fallbackBtn.addEventListener("click", function () {
+        var v = normalizeVin(vinInput.value);
+        if (v) $("manVin").value = v;
+        activateTab("manual");
+        var yEl = $("manYear"); if (yEl) yEl.focus();
+      });
+
+      ["plateInput", "plateState", "plateVin", "plateYear", "plateMake", "plateModel", "plateTrim", "plateEngine", "plateTrans", "plateColor", "manYear", "manMake", "manModel", "manTrim", "manEngine", "manTrans", "manColor", "manVin"].forEach(function (id) {
+        var el = $(id); if (!el) return;
+        el.addEventListener("input", validateStep1);
+        el.addEventListener("change", validateStep1);
+      });
+      /* Normalize optional VIN fields on input */
+      ["plateVin", "manVin"].forEach(function (id) {
+        var el = $(id); if (!el) return;
+        el.addEventListener("input", function () { el.value = normalizeVin(el.value).slice(0, 17); });
+      });
+      document.querySelectorAll('input[name="owner"]').forEach(function (r) {
+        r.addEventListener("change", validateStep1);
+      });
+
+      function step1Data() {
+        var owner = document.querySelector('input[name="owner"]:checked');
+        var d = { owner: owner ? owner.value : "", year: "", make: "", model: "", trimDecoded: "", series: "", bodyClass: "", driveType: "", transmissionStyle: "", transmissionSpeeds: "", engine: "", engineModel: "", engineHP: "", displacementL: "", fuelTypePrimary: "", vehicleType: "", customerTrim: "", customerEngine: "", customerTransmission: "", color: "", isDecoded: false, decodeSource: "Manually entered, VIN not decoded" };
+        if (activeTab === "vin") {
+          d.method = "VIN";
+          d.vin = normalizeVin(vinInput.value);
+          d.valid = decodeState === "success" && !!decodedVehicle && decodedVehicle.vin === d.vin && !!d.owner;
+          if (decodedVehicle && decodeState === "success") {
+            d.year = decodedVehicle.year; d.make = decodedVehicle.make; d.model = decodedVehicle.model;
+            d.trimDecoded = decodedVehicle.trimDisplay; d.series = decodedVehicle.series;
+            d.bodyClass = decodedVehicle.bodyClass; d.driveType = decodedVehicle.driveType;
+            d.transmissionStyle = decodedVehicle.transmissionStyle; d.transmissionSpeeds = decodedVehicle.transmissionSpeeds;
+            d.engine = decodedVehicle.engine; d.engineModel = decodedVehicle.engineModel; d.engineHP = decodedVehicle.engineHP;
+            d.displacementL = decodedVehicle.displacementL; d.fuelTypePrimary = decodedVehicle.fuelTypePrimary; d.vehicleType = decodedVehicle.vehicleType;
+            d.isDecoded = true; d.decodeSource = "VIN decoded via NHTSA";
+            d.vehicleName = decodedVehicleName(decodedVehicle);
+          } else {
+            d.vehicleName = "Vehicle by VIN (not decoded)";
+          }
+        } else if (activeTab === "plate") {
+          d.method = "License plate";
+          d.plate = $("plateInput").value.trim().toUpperCase();
+          d.plateState = stateSel.value;
+          d.vin = $("plateVin") ? normalizeVin($("plateVin").value) : "";
+          d.year = plateYearSel ? plateYearSel.value : "";
+          d.make = $("plateMake").value.trim();
+          d.model = $("plateModel").value.trim();
+          d.customerTrim = $("plateTrim").value.trim();
+          d.customerEngine = $("plateEngine").value.trim();
+          d.customerTransmission = $("plateTrans").value;
+          d.color = $("plateColor").value.trim();
+          d.valid = d.plate.length >= 2 && !!d.plateState && !!d.owner;
+          var hasDetails = !!(d.year || d.make || d.model || d.customerTrim || d.customerEngine || d.customerTransmission || d.color);
+          if (d.year && d.make && d.model) {
+            d.vehicleName = (d.year + " " + d.make + " " + d.model + (d.customerTrim ? " " + d.customerTrim : "")).trim();
+          } else {
+            d.vehicleName = "Vehicle with plate " + d.plate + " (" + d.plateState + ")";
+          }
+          d.isDecoded = false;
+          d.decodeSource = hasDetails ? "Plate entry, customer supplied vehicle details, plate to be decoded by HotShots" : "Manually entered, VIN not decoded";
+        } else {
+          d.method = "Year / Make / Model";
+          d.year = yearSel.value; d.make = $("manMake").value.trim(); d.model = $("manModel").value.trim();
+          d.customerTrim = $("manTrim").value.trim();
+          d.customerEngine = $("manEngine").value.trim();
+          d.customerTransmission = $("manTrans").value;
+          d.color = $("manColor").value.trim();
+          d.vin = cleanVin($("manVin").value);
+          d.valid = !!d.year && !!d.make && !!d.model && !!d.owner;
+          d.vehicleName = (d.year + " " + d.make + " " + d.model + (d.customerTrim ? " " + d.customerTrim : "")).trim();
+          d.isDecoded = false; d.decodeSource = "Manually entered, VIN not decoded";
+        }
+        return d;
+      }
+      function validateStep1() {
+        var btn = $("btnStep1"); if (!btn) return;
+        btn.disabled = !step1Data().valid;
+      }
+
+      $("btnStep1").addEventListener("click", function () {
+        var d = step1Data();
+        if (!d.valid) {
+          if (activeTab === "vin") {
+            if (decodeState !== "success") {
+              if (decodeState === "idle" || decodeState === "decoding") $("vinError").classList.add("show");
+              if (decodeState === "error" || decodeState === "invalid") { var eb = $("decodeError"); if (eb) eb.hidden = false; }
+            }
+          }
+          if (activeTab === "plate") $("plateError").classList.add("show");
+          if (activeTab === "manual") $("manualError").classList.add("show");
+          if (!d.owner) $("ownerError").classList.add("show");
+          return;
+        }
+        if (d.isDecoded) applyDecodedToStep2();
+        else {
+          var box = $("decodedBox"); if (box) { box.hidden = true; box.innerHTML = ""; }
+          var trimOpt = $("decodedTrimOption"); if (trimOpt) { trimOpt.hidden = true; var dtr = $("decodedTrimRadio"); if (dtr && dtr.checked) dtr.checked = false; }
+          applyEnteredDetails(d);
+        }
+        $("summaryName").textContent = d.vehicleName;
+        $("summaryVin").textContent = (d.vin ? "VIN: " + d.vin + " • " : "") + d.decodeSource + (d.method === "License plate" ? " • Plate: " + d.plate + " (" + d.plateState + ")" : (!d.vin ? " • VIN not provided yet" : "")) + (d.color ? " • Color: " + d.color : "");
+        goToStep(2);
+      });
+      $("changeVehicle").addEventListener("click", function () { goToStep(1); });
+
+      /* ---------- Step navigation ---------- */
+      function goToStep(n) {
+        [1, 2, 3, 4].forEach(function (i) { $("step" + i).hidden = i !== n; });
+        document.querySelectorAll(".progress .seg").forEach(function (seg) {
+          var s = parseInt(seg.getAttribute("data-seg"), 10);
+          seg.classList.toggle("active", s === n);
+          seg.classList.toggle("done", s < n);
+        });
+        $("get-started").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      document.querySelectorAll("[data-back]").forEach(function (b) {
+        b.addEventListener("click", function () { goToStep(parseInt(b.getAttribute("data-back"), 10)); });
+      });
+
+      /* ---------- Step 2: Yes/No questions ---------- */
+      var QUESTIONS = [
+        { group: "qHistory", key: "accident", text: "Has the car been in an accident or had damage reported?", flag: true },
+        { group: "qHistory", key: "paintwork", text: "Has any paint or body work been done?", flag: true },
+        { group: "qHistory", key: "frame", text: "Is there any frame or unibody damage?", flag: true },
+        { group: "qHistory", key: "brandedTitle", text: "Does the car have a branded title (salvage, rebuilt, lemon)?", flag: true },
+        { group: "qHistory", key: "floodFire", text: "Has the car had flood or fire damage?", flag: true },
+        { group: "qMechanical", key: "warningLight", text: "Is any warning light on right now (check engine, ABS, airbag, etc.)?", flag: true },
+        { group: "qMechanical", key: "mechIssues", text: "Are there any mechanical issues we should know about?", flag: true, extra: "text", extraLabel: "Tell us about the mechanical issues" },
+        { group: "qExterior", key: "extIssues", text: "Are there exterior issues (dents, scratches, rust, hail, glass)?", flag: true, extra: "text", extraLabel: "Describe the exterior issues" },
+        { group: "qExterior", key: "panels", text: "Are any body panels not in good shape?", flag: true, extra: "panel", extraLabel: "Which panel, and what is wrong with it?" },
+        { group: "qInterior", key: "intIssues", text: "Are there interior issues (tears, stains, odors, smoke smell, pet damage)?", flag: true, extra: "text", extraLabel: "Describe the interior issues" },
+        { group: "qInterior", key: "aftermarket", text: "Does the car have aftermarket equipment (lift, wheels, stereo, performance parts)?", flag: false, extra: "text", extraLabel: "List the aftermarket equipment" },
+        { group: "qOther", key: "keys", text: "Do you have 2 or more keys or remotes?", keysStyle: true },
+        { group: "qOther", key: "otherIssues", text: "Are there any other issues we should know about?", flag: true, extra: "text", extraLabel: "Tell us about the other issues" }
+      ];
+      var answers = {};
+      QUESTIONS.forEach(function (q) {
+        var wrap = document.createElement("div");
+        wrap.className = "yn-q";
+        var qt = document.createElement("div");
+        qt.className = "q-text";
+        qt.textContent = q.text;
+        wrap.appendChild(qt);
+        var tog = document.createElement("div");
+        tog.className = "yn-toggle";
+        tog.id = "tog-" + q.key;
+        var labels = q.keysStyle ? ["2+", "1"] : ["Yes", "No"];
+        labels.forEach(function (lab) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.textContent = lab;
+          b.addEventListener("click", function () {
+            answers[q.key] = lab;
+            tog.classList.remove("yn-missing");
+            tog.querySelectorAll("button").forEach(function (x) { x.className = ""; });
+            if (q.keysStyle) {
+              b.className = lab === "2+" ? "sel-no" : "sel-yes";
+            } else {
+              b.className = lab === "Yes" ? "sel-yes" : "sel-no";
+            }
+            var ex = wrap.querySelector(".yn-extra");
+            if (ex) ex.hidden = !(lab === "Yes" && q.extra);
+          });
+          tog.appendChild(b);
+        });
+        wrap.appendChild(tog);
+        if (q.extra) {
+          var ex = document.createElement("div");
+          ex.className = "yn-extra";
+          ex.hidden = true;
+          var l = document.createElement("label");
+          l.className = "f-label";
+          l.textContent = q.extraLabel;
+          ex.appendChild(l);
+          var ta = document.createElement("textarea");
+          ta.id = "extra-" + q.key;
+          ta.style.minHeight = "60px";
+          ex.appendChild(ta);
+          if (q.extra === "panel") {
+            var fl = document.createElement("label");
+            fl.className = "f-label";
+            fl.textContent = "Photo of the damaged panel (optional)";
+            ex.appendChild(fl);
+            var fi = document.createElement("input");
+            fi.type = "file";
+            fi.accept = "image/*";
+            fi.id = "panelPhoto";
+            ex.appendChild(fi);
+          }
+          wrap.appendChild(ex);
+        }
+        $(q.group).appendChild(wrap);
+      });
+
+      $("btnStep2").addEventListener("click", function () {
+        var ok = true;
+        var trim = document.querySelector('input[name="trim"]:checked');
+        if (!trim) { $("trimError").classList.add("show"); ok = false; } else { $("trimError").classList.remove("show"); }
+        if (!$("driveSel").value || !$("transSel").value) { $("driveError").classList.add("show"); ok = false; } else { $("driveError").classList.remove("show"); }
+        if (!$("mileageInput").value || parseInt($("mileageInput").value, 10) < 0) { $("mileageError").classList.add("show"); ok = false; } else { $("mileageError").classList.remove("show"); }
+        QUESTIONS.forEach(function (q) {
+          var tog = $("tog-" + q.key);
+          if (!answers[q.key]) { tog.classList.add("yn-missing"); ok = false; }
+        });
+        if (!ok) {
+          var firstBad = document.querySelector(".yn-missing, .field-error.show");
+          if (firstBad) firstBad.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+        goToStep(3);
+      });
+
+      /* ---------- Step 3: photos ---------- */
+      var PHOTOS = [
+        { key: "odometer", title: "Odometer", slot: "Odometer", tip: "Required. Show all the numbers and any warning lights that are on.", required: true },
+        { key: "frontSeats", title: "Front seats", slot: "Front Seats", tip: "Stand at the back seat and shoot the front seats.", required: false },
+        { key: "roof", title: "Interior roof", slot: "Interior Roof", tip: "From the back seat, show the headliner and sunroof if it has one.", required: false },
+        { key: "driverDoor", title: "Driver front door", slot: "Driver Front Door", tip: "Open the driver door and show the door panel and seat edge.", required: false },
+        { key: "driverApron", title: "Driver apron", slot: "Driver Apron", tip: "Hood open, the inner fender area on the driver side.", required: false },
+        { key: "passApron", title: "Passenger apron", slot: "Passenger Apron", tip: "Hood open, the inner fender area on the passenger side.", required: false },
+        { key: "driverFrontCorner", title: "Driver front corner", slot: "Driver Front Corner", tip: "Angle shot showing the front bumper and front wheel.", required: false },
+        { key: "rearSeat", title: "Rear seat area", slot: "Rear Seat Area", tip: "From the driver side, show the full back seat.", required: false },
+        { key: "dash", title: "Dash from back seat", slot: "Dash", tip: "Center shot of the whole dashboard and console.", required: false },
+        { key: "passRearCorner", title: "Passenger rear corner", slot: "Passenger Rear Corner", tip: "Angle shot showing the rear bumper and rear wheel.", required: false },
+        { key: "trunk", title: "Trunk area", slot: "Trunk Area", tip: "Trunk or hatch open, show the floor and spare if there is one.", required: false },
+        { key: "passQuarter", title: "Passenger side quarter", slot: "Passenger Side Quarter", tip: "Full side shot with both wheels in frame.", required: false },
+        { key: "driverQuarter", title: "Driver side quarter", slot: "Driver Side Quarter", tip: "Full side shot with both wheels in frame.", required: false },
+        { key: "driverRearWheel", title: "Driver rear wheel close-up", slot: "Driver Rear Wheel", tip: "Close on the wheel and tire so we can see condition and tread.", required: false },
+        { key: "damage1", title: "Damage 1", slot: "Damage 1", tip: "Close-up of any damage you told us about.", required: false, optional: true },
+        { key: "damage2", title: "Damage 2", slot: "Damage 2", tip: "Close-up of any other damage.", required: false, optional: true },
+        { key: "feature1", title: "Feature 1", slot: "Feature 1", tip: "Show off a feature that adds value.", required: false, optional: true },
+        { key: "feature2", title: "Feature 2", slot: "Feature 2", tip: "Another feature worth showing.", required: false, optional: true }
+      ];
+      var photoFiles = {};
+      var photoGrid = $("photoGrid");
+      PHOTOS.forEach(function (p) {
+        var card = document.createElement("div");
+        card.className = "photo-card";
+        card.id = "pcard-" + p.key;
+        var h = document.createElement("h3");
+        h.textContent = p.title;
+        if (p.required) { var b1 = document.createElement("span"); b1.className = "badge-req"; b1.textContent = "Required"; h.appendChild(b1); }
+        if (p.optional) { var b2 = document.createElement("span"); b2.className = "badge-opt"; b2.textContent = "Optional"; h.appendChild(b2); }
+        card.appendChild(h);
+        var tip = document.createElement("p");
+        tip.textContent = p.tip;
+        card.appendChild(tip);
+        var img = document.createElement("img");
+        img.className = "thumb";
+        img.alt = p.title + " photo preview";
+        card.appendChild(img);
+        var lab = document.createElement("label");
+        lab.className = "add-btn";
+        lab.textContent = "+ Add Photo";
+        var fi = document.createElement("input");
+        fi.type = "file";
+        fi.accept = "image/*";
+        fi.hidden = true;
+        fi.addEventListener("change", function () {
+          if (fi.files && fi.files[0]) {
+            photoFiles[p.key] = fi.files[0];
+            img.src = URL.createObjectURL(fi.files[0]);
+            card.classList.add("has-photo");
+            fn.textContent = fi.files[0].name;
+            lab.textContent = "Change Photo";
+            var pst = document.getElementById("pstatus-" + p.key);
+            if (pst) { pst.className = "photo-status"; pst.textContent = ""; }
+            $("photoError").classList.remove("show");
+            updatePhotoCount();
+          }
+        });
+        lab.appendChild(fi);
+        card.appendChild(lab);
+        var fn = document.createElement("div");
+        fn.className = "file-name";
+        card.appendChild(fn);
+        var st = document.createElement("div");
+        st.className = "photo-status";
+        st.id = "pstatus-" + p.key;
+        card.appendChild(st);
+        photoGrid.appendChild(card);
+      });
+      function updatePhotoCount() {
+        var n = Object.keys(photoFiles).length;
+        $("photoCount").textContent = n + " of " + PHOTOS.length + " photos added";
+      }
+      $("btnStep3").addEventListener("click", function () {
+        if (!photoFiles["odometer"]) {
+          $("photoError").classList.add("show");
+          $("pcard-odometer").scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+        goToStep(4);
+      });
+
+      /* ---------- Step 4: contact ---------- */
+      function updatePayoffVisibility() {
+        var loan = $("loanStatus").value;
+        var title = $("titleStatus").value;
+        $("payoffWrap").hidden = !(loan === "Still owe on it" || loan === "Leased" || title === "Clean title, held by lender" || title === "Lien on title");
+      }
+      $("loanStatus").addEventListener("change", updatePayoffVisibility);
+      $("titleStatus").addEventListener("change", updatePayoffVisibility);
+
+      function collectData() {
+        var s1 = step1Data();
+        var trim = document.querySelector('input[name="trim"]:checked');
+        var intent = document.querySelector('input[name="intent"]:checked');
+        var features = [];
+        document.querySelectorAll("#featureChecks input:checked").forEach(function (c) { features.push(c.value); });
+        var cond = QUESTIONS.map(function (q) {
+          var extraEl = $("extra-" + q.key);
+          return {
+            question: q.text,
+            answer: answers[q.key] || "Not answered",
+            extra: extraEl ? extraEl.value.trim() : "",
+            flag: q.flag
+          };
+        });
+        var photoList = PHOTOS.filter(function (p) { return photoFiles[p.key]; }).map(function (p) { return p.title; });
+        return {
+          method: s1.method,
+          vehicleName: s1.vehicleName,
+          vin: s1.vin || "",
+          plate: s1.plate || "",
+          plateState: s1.plateState || "",
+          owner: s1.owner,
+          year: s1.year || "",
+          make: s1.make || "",
+          model: s1.model || "",
+          decodedTrim: s1.trimDecoded || "",
+          series: s1.series || "",
+          bodyClass: s1.bodyClass || "",
+          driveTypeRaw: s1.driveType || "",
+          transmissionStyleRaw: s1.transmissionStyle || "",
+          transmissionSpeeds: s1.transmissionSpeeds || "",
+          engine: s1.engine || "",
+          engineModel: s1.engineModel || "",
+          engineHP: s1.engineHP || "",
+          displacementL: s1.displacementL || "",
+          fuelTypePrimary: s1.fuelTypePrimary || "",
+          vehicleType: s1.vehicleType || "",
+          isDecoded: !!s1.isDecoded,
+          decodeSource: s1.decodeSource || "Manually entered, VIN not decoded",
+          trim: trim ? trim.value : "",
+          drive: $("driveSel").value,
+          transmission: $("transSel").value,
+          engineFinal: $("engineInput").value.trim(),
+          color: $("colorInput").value.trim(),
+          features: features,
+          mileage: $("mileageInput").value,
+          condition: cond,
+          photos: photoList,
+          otherDetails: $("otherDetails").value.trim(),
+          intent: intent ? intent.value : "",
+          firstName: $("firstName").value.trim(),
+          lastName: $("lastName").value.trim(),
+          phone: $("phoneInput").value.trim(),
+          email: $("emailInput").value.trim(),
+          zip: $("zipInput").value.trim(),
+          contactPref: $("contactPref").value,
+          contactTime: $("contactTime").value,
+          titleStatus: $("titleStatus").value,
+          loanStatus: $("loanStatus").value,
+          payoffLender: $("payoffLender").value.trim(),
+          payoff: $("payoffAmt").value.trim(),
+          textOk: $("textConsent").checked ? "Yes, texting is OK" : "No texting, call or email only"
+        };
+      }
+
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      function summaryRows(d) {
+        var rows = "";
+        function row(k, v, raw) { rows += "<tr><th>" + esc(k) + "</th><td>" + (raw ? v : esc(v || "Not provided")) + "</td></tr>"; }
+        function sec(t) { rows += '<tr class="sec-row"><td colspan="2">' + esc(t) + "</td></tr>"; }
+        sec("Vehicle");
+        row("VIN", d.vin ? '<span class="vin-big">' + esc(d.vin) + "</span>" : "Not provided, identified by " + d.method, true);
+        row("VIN decode", d.decodeSource || (d.isDecoded ? "VIN decoded via NHTSA" : "Manually entered, VIN not decoded"));
+        if (d.plate) row("Plate", d.plate + " (" + d.plateState + ")");
+        row("Vehicle", d.vehicleName);
+        if (d.year) row("Year", d.year);
+        if (d.make) row("Make", d.make);
+        if (d.model) row("Model", d.model);
+        if (d.decodedTrim) row("Trim (decoded)", d.decodedTrim + (d.series && d.series !== d.decodedTrim ? " — Series: " + d.series : ""));
+        if (d.bodyClass) row("Body Class", d.bodyClass);
+        if (d.engine) row("Engine (decoded)", d.engine);
+        if (d.engineFinal) row("Engine", d.engineFinal);
+        if (d.color) row("Exterior color", d.color);
+        if (d.fuelTypePrimary) row("Fuel", d.fuelTypePrimary);
+        row("Trim", d.trim);
+        row("Mileage", d.mileage ? Number(d.mileage).toLocaleString("en-US") + " miles" : "");
+        row("Drive / Transmission", (d.drive || "") + " / " + (d.transmission || "") + (d.driveTypeRaw || d.transmissionStyleRaw ? " (Decoded: " + [d.driveTypeRaw, d.transmissionStyleRaw].filter(Boolean).join(" / ") + ")" : ""));
+        row("Features", d.features.length ? d.features.join(", ") : "None checked");
+        row("Owner", d.owner);
+        sec("Condition answers (Yes answers flagged)");
+        d.condition.forEach(function (c) {
+          var flagged = c.flag && c.answer === "Yes";
+          var val = flagged ? '<span class="flag-yes">YES</span>' : esc(c.answer);
+          if (c.extra) val += "<br />Notes: " + esc(c.extra);
+          row(c.question, val, true);
+        });
+        sec("Photos");
+        row("Photos submitted", d.photos.length ? d.photos.join(", ") : "None");
+        if (d.driveLink) {
+          row("View all photos in Drive", '<a href="' + esc(d.driveLink) + '" target="_blank" rel="noopener">' + esc(d.driveLink) + "</a>", true);
+        } else if (d.photoState === "notconfigured") {
+          row("Photo delivery", "NOT uploaded. Photo upload is not live on this page yet, so the photos were not sent. They are listed in the manifest below.");
+        } else if (d.photoState === "failed") {
+          row("Photo delivery", "Some photos failed to upload to Drive. See the manifest below for what was selected.");
+        }
+        if (d.manifest && d.manifest.length) {
+          row("Photo manifest", d.manifest.map(function (m) { return esc(m.slot) + ": " + esc(m.name) + " (" + esc(fmtSize(m.size)) + ")"; }).join("<br />"), true);
+        }
+        if (d.otherDetails) row("Other details", d.otherDetails);
+        sec("Title and loan");
+        row("Title status", d.titleStatus);
+        row("Loan status", d.loanStatus);
+        if (d.payoffLender) row("Lender / bank", d.payoffLender);
+        if (d.payoff) row("Approx payoff", "$" + d.payoff);
+        if (d.loanStatus === "Still owe on it" || d.loanStatus === "Leased" || d.titleStatus === "Clean title, held by lender" || d.titleStatus === "Lien on title") {
+          row("Payoff handling", "PAYOFF ON THIS DEAL. Customer reports a loan payoff" + (d.payoffLender ? ", lender: " + d.payoffLender : "") + (d.payoff ? ", approx payoff $" + d.payoff : "") + ". HotShots needs a free and clear title in hand before paying the customer any money. If the verified payoff is higher than the vehicle value, collect the difference from the customer BEFORE paying off the lender. If lower, the customer's equity is paid only after the title is received in hand, based on the bank's normal title processing time. Verify the exact 10-day payoff with the lender; final numbers are based on the lender's verified payoff, not this estimate.");
+        }
+        sec("Seller");
+        row("Intent", d.intent);
+        row("Name", (d.firstName + " " + d.lastName).trim());
+        row("Phone", d.phone);
+        row("Email", d.email);
+        row("ZIP", d.zip);
+        row("Preferred contact", (d.contactPref || "") + (d.contactTime ? ", " + d.contactTime : ""));
+        row("Texting OK", d.textOk);
+        return rows;
+      }
+
+      function plainSummary(d) {
+        var lines = [];
+        lines.push("NEW SELL / TRADE LEAD: " + d.vehicleName);
+        lines.push("VIN: " + (d.vin || "Not provided (" + d.method + ")"));
+        lines.push("VIN decode: " + (d.decodeSource || (d.isDecoded ? "VIN decoded via NHTSA" : "Manually entered, VIN not decoded")));
+        if (d.plate) lines.push("Plate: " + d.plate + " (" + d.plateState + ")");
+        if (d.year || d.make || d.model) lines.push("Year/Make/Model: " + [d.year, d.make, d.model].filter(Boolean).join(" "));
+        if (d.decodedTrim) lines.push("Trim (decoded): " + d.decodedTrim + (d.series && d.series !== d.decodedTrim ? " | Series: " + d.series : ""));
+        if (d.bodyClass) lines.push("Body Class: " + d.bodyClass);
+        if (d.engine) lines.push("Engine (decoded): " + d.engine);
+        if (d.engineFinal) lines.push("Engine: " + d.engineFinal);
+        if (d.color) lines.push("Exterior color: " + d.color);
+        if (d.fuelTypePrimary) lines.push("Fuel: " + d.fuelTypePrimary);
+        lines.push("Trim: " + d.trim + " | Mileage: " + d.mileage + " | Drive: " + d.drive + " | Trans: " + d.transmission);
+        if (d.driveTypeRaw || d.transmissionStyleRaw) lines.push("Decoded Drive/Trans: " + [d.driveTypeRaw, d.transmissionStyleRaw, d.transmissionSpeeds ? d.transmissionSpeeds + "-speed" : ""].filter(Boolean).join(" / "));
+        lines.push("Features: " + (d.features.join(", ") || "None checked"));
+        lines.push("Owner: " + d.owner);
+        lines.push("");
+        lines.push("CONDITION:");
+        d.condition.forEach(function (c) {
+          lines.push("- " + c.question + " => " + c.answer.toUpperCase() + (c.extra ? " (Notes: " + c.extra + ")" : ""));
+        });
+        lines.push("");
+        lines.push("Photos: " + (d.photos.join(", ") || "None"));
+        if (d.driveLink) lines.push("View all photos in Drive: " + d.driveLink);
+        else if (d.photoState === "notconfigured") lines.push("Photo delivery: NOT uploaded (photo upload not live yet). Photos were not sent.");
+        else if (d.photoState === "failed") lines.push("Photo delivery: some photos failed to upload to Drive.");
+        if (d.manifest && d.manifest.length) {
+          lines.push("Photo manifest:");
+          d.manifest.forEach(function (m) { lines.push("- " + m.slot + ": " + m.name + " (" + fmtSize(m.size) + ")"); });
+        }
+        if (d.folderName) lines.push("Drive folder name: " + d.folderName);
+        if (d.otherDetails) lines.push("Other details: " + d.otherDetails);
+        lines.push("Title: " + d.titleStatus + " | Loan: " + d.loanStatus + (d.payoffLender ? " | Lender: " + d.payoffLender : "") + (d.payoff ? " | Payoff approx $" + d.payoff : ""));
+        if (d.loanStatus === "Still owe on it" || d.loanStatus === "Leased" || d.titleStatus === "Clean title, held by lender" || d.titleStatus === "Lien on title") {
+          lines.push("PAYOFF HANDLING: Free and clear title in hand required before paying the customer. If verified payoff exceeds vehicle value, collect the difference from the customer before paying the lender. If lower, equity is paid only after the title is received in hand (bank's normal processing time). Verify the exact 10-day payoff with the lender.");
+        }
+        lines.push("");
+        lines.push("SELLER: " + d.firstName + " " + d.lastName + " | Intent: " + d.intent);
+        lines.push("Phone: " + d.phone + " | Email: " + d.email + " | ZIP: " + d.zip);
+        lines.push("Contact: " + d.contactPref + (d.contactTime ? ", " + d.contactTime : "") + " | Texting: " + d.textOk);
+        return lines.join("\n");
+      }
+
+      function fmtSize(bytes) {
+        if (!bytes && bytes !== 0) return "unknown size";
+        if (bytes < 1024) return bytes + " B";
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+        return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+      }
+      function buildManifest() {
+        var list = [];
+        PHOTOS.forEach(function (p) {
+          if (photoFiles[p.key]) list.push({ key: p.key, slot: p.slot, name: photoFiles[p.key].name, size: photoFiles[p.key].size, file: photoFiles[p.key] });
+        });
+        var pp = $("panelPhoto");
+        if (pp && pp.files && pp.files[0]) list.push({ key: "panelPhoto", slot: "Damaged Panel", name: pp.files[0].name, size: pp.files[0].size, file: pp.files[0] });
+        return list;
+      }
+      function buildFolderName(d) {
+        var vehPart = d.vehicleName;
+        if (d.method === "License plate") {
+          vehPart = (d.year && d.make && d.model) ? (d.year + " " + d.make + " " + d.model) : "Vehicle";
+        }
+        if (!vehPart || vehPart.indexOf("Vehicle by VIN") !== -1) vehPart = "Vehicle";
+        var idPart = d.vin || (d.plate ? "Plate " + d.plate + " " + d.plateState : "No VIN");
+        return vehPart + " - " + idPart + " - " + (d.firstName + " " + d.lastName).trim();
+      }
+      function setPhotoStatus(key, text, cls) {
+        var el = $("pstatus-" + key);
+        if (!el) return;
+        el.textContent = text;
+        el.className = "photo-status show " + cls;
+      }
+      /* Uploads each ORIGINAL file, unmodified (no canvas, no resize,
+         no recompression), one POST per photo, tagged with its slot
+         name and the submission folder name. Resolves with the count
+         of successful uploads; the endpoint returns the folder link. */
+      function fileToBase64(file) {
+        return new Promise(function (resolve, reject) {
+          var r = new FileReader();
+          r.onload = function () { var s = String(r.result); resolve(s.slice(s.indexOf(",") + 1)); };
+          r.onerror = reject;
+          r.readAsDataURL(file);
+        });
+      }
+      function uploadPhotos(d) {
+        var chain = Promise.resolve();
+        var okCount = 0;
+        d.manifest.forEach(function (m) {
+          chain = chain.then(function () {
+            setPhotoStatus(m.key, "Uploading photo in full resolution...", "up");
+            return fileToBase64(m.file).then(function (b64) {
+              return fetch(DRIVE_UPLOAD_ENDPOINT, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ folderName: d.folderName, slot: m.slot, originalFilename: m.name, mimeType: m.file.type || "image/jpeg", data: b64 })
+              });
+            })
+              .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, json: j }; }); })
+              .then(function (res) {
+                var link = res.json && (res.json.folderLink || res.json.folderUrl || res.json.url);
+                if (link && !d.driveLink) d.driveLink = link;
+                if (res.ok && !(res.json && res.json.ok === false)) { okCount++; setPhotoStatus(m.key, "Uploaded to Drive ✓", "ok"); }
+                else { setPhotoStatus(m.key, "Upload failed, will be listed in the manifest", "bad"); }
+              })
+              .catch(function () {
+                setPhotoStatus(m.key, "Upload failed, will be listed in the manifest", "bad");
+              });
+          });
+        });
+        return chain.then(function () { return okCount; });
+      }
+
+      var lastData = null;
+      $("leadForm").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var ok = true;
+        var intent = document.querySelector('input[name="intent"]:checked');
+        if (!intent) { $("intentError").classList.add("show"); ok = false; } else { $("intentError").classList.remove("show"); }
+        var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("emailInput").value.trim());
+        var phoneOk = $("phoneInput").value.replace(/\D/g, "").length >= 10;
+        var zipOk = /^\d{5}$/.test($("zipInput").value.trim());
+        if (!$("firstName").value.trim() || !$("lastName").value.trim() || !emailOk || !phoneOk || !zipOk) {
+          $("contactError").classList.add("show"); ok = false;
+        } else { $("contactError").classList.remove("show"); }
+        if (!$("titleStatus").value || !$("loanStatus").value) { $("titleError").classList.add("show"); ok = false; } else { $("titleError").classList.remove("show"); }
+        if (!ok) return;
+
+        var d = collectData();
+        d.manifest = buildManifest();
+        d.folderName = buildFolderName(d);
+        d.driveLink = "";
+        d.photoState = d.manifest.length === 0 ? "none" : (DRIVE_UPLOAD_ENDPOINT ? "pending" : "notconfigured");
+        lastData = d;
+        var btn = $("btnSubmit");
+        btn.disabled = true;
+
+        var subject = "New Sell/Trade Lead - " + d.vehicleName + " - " + d.lastName;
+
+        function showConfirmation(sent) {
+          $("leadForm").hidden = true;
+          $("progressBar").hidden = true;
+          var note = $("sendStatus");
+          if (sent && d.photoState === "uploaded") {
+            note.className = "status-note ok";
+            note.textContent = "Sent. Your details went to HotShots Automotive at " + SHOP_EMAIL + ", and your photos were uploaded in full original resolution to Google Drive. Dustin will reach out with your offer.";
+          } else if (sent && d.photoState === "none") {
+            note.className = "status-note ok";
+            note.textContent = "Sent. Your details went to HotShots Automotive at " + SHOP_EMAIL + ". Dustin will reach out with your offer.";
+          } else if (sent && d.photoState === "notconfigured") {
+            note.className = "status-note warn";
+            note.textContent = "Your details were emailed to HotShots, but photo upload is not live on this page yet, so your photos were NOT sent. They are ready on your device and listed in the manifest below. Keep them handy: tap \"Email it to HotShots instead\" to send your summary, and Dustin will reply with a way to get the photos over. You can also call 303-617-1125.";
+          } else if (sent && d.photoState === "failed") {
+            note.className = "status-note warn";
+            note.textContent = "Your details were emailed to HotShots, but some photos did not finish uploading to Drive. The full list is in the manifest below. Keep the photos on your device and Dustin will follow up, or call 303-617-1125.";
+          } else {
+            note.className = "status-note warn";
+            note.textContent = "We could not confirm the automatic send. Use the \"Email it to HotShots instead\" button below to send your summary, or call 303-617-1125 and we will take it from there." + (d.photoState === "notconfigured" ? " Note: your photos were not uploaded either, they are listed in the manifest below and are still on your device." : "");
+          }
+          $("summaryMount").innerHTML = '<div class="summary-box"><table>' + summaryRows(d) + "</table></div>";
+          $("mailtoFallback").href = "mailto:" + SHOP_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(plainSummary(d));
+          $("confirmPanel").hidden = false;
+          $("confirmPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        function sendEmail() {
+          btn.textContent = "Sending...";
+          var fd = new FormData();
+          fd.append("_subject", subject);
+          fd.append("_template", "table");
+          fd.append("_captcha", "false");
+          fd.append("VIN", d.vin || "Not provided (" + d.method + ")");
+          fd.append("VIN decode", d.decodeSource || (d.isDecoded ? "VIN decoded via NHTSA" : "Manually entered, VIN not decoded"));
+          fd.append("Vehicle", d.vehicleName);
+          fd.append("Year", d.year || "");
+          fd.append("Make", d.make || "");
+          fd.append("Model", d.model || "");
+          fd.append("Trim", d.trim);
+          fd.append("Trim (decoded)", d.decodedTrim || "");
+          fd.append("Series", d.series || "");
+          fd.append("Body Class", d.bodyClass || "");
+          fd.append("Engine", d.engineFinal || "");
+          fd.append("Engine (decoded)", d.engine || "");
+          fd.append("Exterior color", d.color || "");
+          fd.append("Fuel Type", d.fuelTypePrimary || "");
+          fd.append("Decoded Drive Type", d.driveTypeRaw || "");
+          fd.append("Decoded Transmission", [d.transmissionStyleRaw, d.transmissionSpeeds ? d.transmissionSpeeds + "-speed" : ""].filter(Boolean).join(" "));
+          fd.append("Mileage", d.mileage);
+          fd.append("Drive", d.drive);
+          fd.append("Transmission", d.transmission);
+          fd.append("Features", d.features.join(", ") || "None checked");
+          fd.append("Owner", d.owner);
+          d.condition.forEach(function (c) {
+            fd.append(c.question, c.answer + (c.extra ? " | Notes: " + c.extra : ""));
+          });
+          fd.append("Photos submitted", d.photos.join(", ") || "None");
+          fd.append("View all photos in Drive", d.driveLink || (d.photoState === "notconfigured" ? "NOT UPLOADED: photo upload endpoint not configured yet. Photos were not sent; see manifest." : (d.photoState === "failed" ? "PARTIAL: some photo uploads failed; see manifest." : "No photos")));
+          fd.append("Drive folder name", d.folderName);
+          fd.append("Photo manifest", d.manifest.length ? d.manifest.map(function (m) { return m.slot + " | " + m.name + " | " + fmtSize(m.size); }).join("\n") : "None");
+          fd.append("Other details", d.otherDetails || "None");
+          fd.append("Intent", d.intent);
+          fd.append("Name", d.firstName + " " + d.lastName);
+          fd.append("Phone", d.phone);
+          fd.append("Email", d.email);
+          fd.append("ZIP", d.zip);
+          fd.append("Preferred contact", d.contactPref + (d.contactTime ? ", " + d.contactTime : ""));
+          fd.append("Texting OK", d.textOk);
+          fd.append("Title status", d.titleStatus);
+          fd.append("Loan status", d.loanStatus);
+          if (d.payoffLender) fd.append("Lender / bank", d.payoffLender);
+          if (d.payoff) fd.append("Approx payoff", "$" + d.payoff);
+          if (d.loanStatus === "Still owe on it" || d.loanStatus === "Leased" || d.titleStatus === "Clean title, held by lender" || d.titleStatus === "Lien on title") {
+            fd.append("Payoff handling", "PAYOFF ON THIS DEAL. Free and clear title in hand required before paying the customer any money. If the verified payoff is higher than the vehicle value, collect the difference from the customer BEFORE paying off the lender. If lower, the customer equity is paid only after the title is received in hand, based on the bank normal title processing time. Verify the exact 10-day payoff with the lender; final numbers are based on the lender verified payoff, not the customer estimate.");
+          }
+          /* Photos are deliberately NOT attached to this email: full-res
+             photos go to Google Drive via DRIVE_UPLOAD_ENDPOINT above. */
+          fetch(FORM_ENDPOINT, { method: "POST", body: fd, headers: { "Accept": "application/json" } })
+            .then(function (r) { showConfirmation(r.ok); })
+            .catch(function () { showConfirmation(false); });
+        }
+
+        if (d.photoState === "pending") {
+          btn.textContent = "Uploading photos...";
+          /* Jump back to the photo step so the customer can watch each
+             card's upload state, then send the email with the link. */
+          goToStep(3);
+          uploadPhotos(d).then(function (okCount) {
+            d.photoState = okCount === d.manifest.length ? "uploaded" : "failed";
+            sendEmail();
+          });
+        } else {
+          sendEmail();
+        }
+      });
+
+      $("btnCopy").addEventListener("click", function () {
+        if (!lastData) return;
+        var txt = plainSummary(lastData);
+        var done = function () { $("btnCopy").textContent = "Copied ✓"; setTimeout(function () { $("btnCopy").textContent = "Copy summary"; }, 2200); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(done).catch(done);
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = txt;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta);
+          done();
+        }
+      });
+    </script>
+  </body>
+</html>
