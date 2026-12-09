@@ -11,31 +11,31 @@
       * { box-sizing: border-box; }
       :root {
         color-scheme: light;
-        --ink: #0D0E10;
+        --ink: #10112B;
         --ink-soft: #4A4D54;
         --label: #797D86;
-        --body: #0D0E10;
-        --bg: #EEEEF0;
-        --bg-alt: #E2E2E6;
-        --bg-soft: #F7F7F8;
+        --body: #10112B;
+        --bg: #EEF0F8;
+        --bg-alt: #E1E4F1;
+        --bg-soft: #F6F7FC;
         --card: #FFFFFF;
-        --line: #D9D9DE;
-        --line-strong: #797D86;
-        --black: #0B0C0E;
-        --btn: #15161A;
-        --btn-hover: #26282E;
-        --cream: #F0EAD9;
-        --gold: #C6A473;
-        --bronze: #B3905C;
-        --bronze-dark: #8A6220;
-        --check-bg: #393024;
+        --line: #D9DCEA;
+        --line-strong: #7F84A8;
+        --black: #2A2B96;
+        --btn: #2A2B96;
+        --btn-hover: #1F2080;
+        --cream: #FFFFFF;
+        --gold: #FFD21F;
+        --bronze: #F58220;
+        --bronze-dark: #C2410C;
+        --check-bg: #1F2080;
         --ok: #1F5C42;
         --ok-bg: #E6EFE9;
         --warn: #6B5320;
         --warn-bg: #F5EFE3;
         --flag: #7A5A1F;
         --flag-bg: #F5EFE3;
-        --slate: #262C32;
+        --slate: #1F2080;
         --shadow: 0 1px 4px rgba(11,12,14,.07), 0 4px 14px rgba(11,12,14,.05);
         --radius: 6px;
         --serif: Georgia, "Playfair Display", "Times New Roman", Times, serif;
@@ -67,7 +67,7 @@
       .topbar .phone:hover { color: var(--gold); }
       .topbar .hdr-btn { display: inline-block; background: transparent; color: var(--cream); border: 1px solid #6B6E75; border-radius: 4px; padding: 8px 16px; font-size: .9rem; font-weight: 600; text-decoration: none; min-height: 2.25rem; line-height: 1.4; }
       .topbar .hdr-btn:hover { border-color: var(--gold); color: var(--gold); }
-      .service-strip { border-top: 1px solid #26282E; padding: 9px 0 11px; }
+      .service-strip { border-top: 1px solid #1F2080; padding: 9px 0 11px; }
       .service-strip-in { display: flex; gap: 8px 22px; flex-wrap: wrap; font-size: .82rem; color: #D8D2C0; }
       .service-strip span { display: inline-flex; align-items: center; gap: 7px; }
       .service-strip .chk { display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; border-radius: 50%; background: var(--check-bg); color: var(--gold); font-size: .68rem; font-weight: 800; flex: none; border: 1px solid #55482E; }
@@ -257,7 +257,7 @@
       footer a { color: var(--cream); font-weight: 700; text-decoration: none; }
       footer a:hover { color: var(--gold); }
       footer p { margin: 4px 0; font-size: .95rem; color: #D8D2C0; }
-      footer .smallprint { width: 100%; border-top: 1px solid #26282E; margin-top: 18px; padding-top: 14px; font-size: .8rem; color: #8E9299; }
+      footer .smallprint { width: 100%; border-top: 1px solid #1F2080; margin-top: 18px; padding-top: 14px; font-size: .8rem; color: #8E9299; }
 
       /* Confirmation */
       .confirm-panel { max-width: 820px; }
@@ -300,7 +300,7 @@
     </style>
   </head>
   <body>
-<div role="status" style="background:#c6a473;color:#0b0c0e;text-align:center;padding:11px 16px;font:600 15px/1.4 Arial,Helvetica,sans-serif;border-bottom:1px solid rgba(0,0,0,.25)">We&#39;re taking a break from selling cars from 11/23 – 12/08. We&#39;ll be back selling on 12/09.</div>
+
     <header class="topbar">
       <div class="wrap topbar-in">
         <div class="brand-wrap">
@@ -529,9 +529,12 @@
               </div>
               <div class="decoded-box" id="decodedBox" hidden></div>
 
-              <fieldset>
-                <legend>Trim level</legend>
-                <p class="helper">Pick the closest match. Not sure? Choose "Not sure" and we will confirm it from the VIN.</p>
+              <div class="trim-field">
+                <label class="f-label" for="trimInput">Trim</label>
+                <input type="text" id="trimInput" maxlength="60" autocomplete="off" placeholder="e.g. xDrive50i, SE, Limited, Sport" />
+                <p class="helper">Filled in from your VIN when we can. Correct it or type your own. Not sure? Leave it blank and we will confirm it from the VIN.</p>
+              </div>
+              <div hidden aria-hidden="true">
                 <div class="radio-list" id="trimRadios">
                   <label id="decodedTrimOption" hidden><input type="radio" name="trim" id="decodedTrimRadio" value="" /> <span id="decodedTrimLabel"></span></label>
                   <label id="customerTrimOption" hidden><input type="radio" name="trim" id="customerTrimRadio" value="" /> <span id="customerTrimLabel"></span></label>
@@ -541,8 +544,7 @@
                   <label><input type="radio" name="trim" value="Performance / Luxury" /> Performance or Luxury (SS, GT, Denali, M, AMG and similar)</label>
                   <label><input type="radio" name="trim" value="Not sure" /> Not sure</label>
                 </div>
-                <p class="field-error" id="trimError">Please pick a trim level.</p>
-              </fieldset>
+              </div>
 
               <div class="row2">
                 <div>
@@ -774,10 +776,6 @@
               </div>
               <p class="field-error" id="titleError">Please select the title and loan status.</p>
 
-              <label class="consent">
-                <input type="checkbox" id="textConsent" />
-                <span>Text me about my offer at the mobile number above. Message and data rates may apply. Reply STOP to opt out. This is optional, we can always call or email instead.</span>
-              </label>
 
               <div class="panel-actions">
                 <button type="submit" class="btn-yellow" id="btnSubmit">Get my offer</button>
@@ -1065,9 +1063,11 @@
             trimRadio.value = decodedVehicle.trimDisplay;
             trimLabel.textContent = decodedVehicle.trimDisplay + " — decoded from VIN" + (decodedVehicle.series && decodedVehicle.series !== decodedVehicle.trimDisplay ? " (Series: " + decodedVehicle.series + ")" : "");
             trimRadio.checked = true;
+            $("trimInput").value = decodedVehicle.trimDisplay;
           } else {
             trimOpt.hidden = true;
             if (trimRadio.checked) trimRadio.checked = false;
+            $("trimInput").value = "";
           }
           var mappedDrive = mapDriveType(decodedVehicle.driveType);
           if (mappedDrive) $("driveSel").value = mappedDrive;
@@ -1099,9 +1099,11 @@
           custRadio.value = d.customerTrim;
           custLabel.textContent = d.customerTrim + " (as you entered it)";
           custRadio.checked = true;
+          $("trimInput").value = d.customerTrim;
         } else {
           custOpt.hidden = true;
           if (custRadio.checked) custRadio.checked = false;
+          $("trimInput").value = "";
         }
         $("engineInput").value = d.customerEngine || "";
         $("colorInput").value = d.color || "";
@@ -1403,8 +1405,7 @@
 
       $("btnStep2").addEventListener("click", function () {
         var ok = true;
-        var trim = document.querySelector('input[name="trim"]:checked');
-        if (!trim) { $("trimError").classList.add("show"); ok = false; } else { $("trimError").classList.remove("show"); }
+        /* Trim is a free-text field now; blank is fine and is recorded as "Not sure". */
         if (!$("driveSel").value || !$("transSel").value) { $("driveError").classList.add("show"); ok = false; } else { $("driveError").classList.remove("show"); }
         if (!$("mileageInput").value || parseInt($("mileageInput").value, 10) < 0) { $("mileageError").classList.add("show"); ok = false; } else { $("mileageError").classList.remove("show"); }
         QUESTIONS.forEach(function (q) {
@@ -1513,7 +1514,7 @@
 
       function collectData() {
         var s1 = step1Data();
-        var trim = document.querySelector('input[name="trim"]:checked');
+        var trim = { value: ($("trimInput").value || "").replace(/\s+/g, " ").trim() || "Not sure" };
         var intent = document.querySelector('input[name="intent"]:checked');
         var features = [];
         document.querySelectorAll("#featureChecks input:checked").forEach(function (c) { features.push(c.value); });
@@ -1573,7 +1574,7 @@
           loanStatus: $("loanStatus").value,
           payoffLender: $("payoffLender").value.trim(),
           payoff: $("payoffAmt").value.trim(),
-          textOk: $("textConsent").checked ? "Yes, texting is OK" : "No texting, call or email only"
+          textOk: "No texting, call or email only"
         };
       }
 
@@ -1639,7 +1640,6 @@
         row("Email", d.email);
         row("ZIP", d.zip);
         row("Preferred contact", (d.contactPref || "") + (d.contactTime ? ", " + d.contactTime : ""));
-        row("Texting OK", d.textOk);
         return rows;
       }
 
@@ -1683,7 +1683,7 @@
         lines.push("");
         lines.push("SELLER: " + d.firstName + " " + d.lastName + " | Intent: " + d.intent);
         lines.push("Phone: " + d.phone + " | Email: " + d.email + " | ZIP: " + d.zip);
-        lines.push("Contact: " + d.contactPref + (d.contactTime ? ", " + d.contactTime : "") + " | Texting: " + d.textOk);
+        lines.push("Contact: " + d.contactPref + (d.contactTime ? ", " + d.contactTime : ""));
         return lines.join("\n");
       }
 
@@ -1850,7 +1850,6 @@
           fd.append("Email", d.email);
           fd.append("ZIP", d.zip);
           fd.append("Preferred contact", d.contactPref + (d.contactTime ? ", " + d.contactTime : ""));
-          fd.append("Texting OK", d.textOk);
           fd.append("Title status", d.titleStatus);
           fd.append("Loan status", d.loanStatus);
           if (d.payoffLender) fd.append("Lender / bank", d.payoffLender);
