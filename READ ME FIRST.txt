@@ -11,7 +11,7 @@ WHAT IS HERE
 
 THIS IS AN UPDATE, NOT A FRESH SITE
   0 file(s) are new or changed and are included in assets/ here.
-  404 file(s) are unchanged and were skipped to keep this build fast —
+  402 file(s) are unchanged and were skipped to keep this build fast —
   they already exist in your original site folder, so nothing to do for those.
   All 22 {VIN} folders are freshly rebuilt every time (they're small
   text files, not images) — always copy every one of them in, overwriting
