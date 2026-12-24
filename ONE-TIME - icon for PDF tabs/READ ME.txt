@@ -1,0 +1,9 @@
+PDF tabs have no page of their own, so Chrome looks for favicon.ico at the very top of
+your github.io address (hotshotsauto.github.io/favicon.ico).
+
+One-time setup, about 3 minutes, in GitHub Desktop:
+  1. File > New repository. Name it exactly:  hotshotsauto.github.io  (all lowercase). Create it.
+  2. Put the favicon.ico from this folder into the new repository's folder.
+  3. Commit, then Publish repository (leave 'Keep this code private' UNCHECKED).
+  4. On github.com open that repository > Settings > Pages > Source: main, folder / (root) > Save.
+Give it a few minutes, then hard refresh. Your icon then shows on every PDF and file tab.

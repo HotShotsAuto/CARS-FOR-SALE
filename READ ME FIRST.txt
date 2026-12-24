@@ -4,14 +4,15 @@ This folder is a complete website. It needs no database and no plugins.
 
 WHAT IS HERE
   index.html          the page itself — ALWAYS replace your old copy with this one
+  favicon.ico/.png    your tab icon — copy in next to index.html
   sell-your-car/      the Sell or Trade Your Car page — copy the whole folder in
   assets/             photos and documents this build actually packed
   {VIN}/index.html    32 folder(s), one per vehicle with a VIN —
                       each opens straight to that vehicle, e.g. yoursite.com/1FT.../
 
 THIS IS AN UPDATE, NOT A FRESH SITE
-  12 file(s) are new or changed and are included in assets/ here.
-  445 file(s) are unchanged and were skipped to keep this build fast —
+  2 file(s) are new or changed and are included in assets/ here.
+  457 file(s) are unchanged and were skipped to keep this build fast —
   they already exist in your original site folder, so nothing to do for those.
   All 32 {VIN} folders are freshly rebuilt every time (they're small
   text files, not images) — always copy every one of them in, overwriting
