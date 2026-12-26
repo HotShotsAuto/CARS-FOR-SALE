@@ -28,4 +28,9 @@ HOW TO APPLY THIS UPDATE
   5. Re-upload: drag your original (now updated) folder onto your host's
      deploy area again, or push it through GitHub Desktop as usual.
 
+OPTIONAL CLEANUP — these files are no longer used by any listing and
+can be deleted from your site's assets/ folder if you want to tidy up:
+  - assets/2008-volkswagen-rabbit-s-kbb-value.jpg
+  - assets/2008-volkswagen-rabbit-s-carfax.pdf
+
 KEEP THE FOLDER STRUCTURE. index.html looks for assets/ files next to itself.
