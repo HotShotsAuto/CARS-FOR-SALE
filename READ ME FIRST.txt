@@ -11,8 +11,8 @@ WHAT IS HERE
                       each opens straight to that vehicle, e.g. yoursite.com/1FT.../
 
 THIS IS AN UPDATE, NOT A FRESH SITE
-  0 file(s) are new or changed and are included in assets/ here.
-  504 file(s) are unchanged and were skipped to keep this build fast —
+  20 file(s) are new or changed and are included in assets/ here.
+  498 file(s) are unchanged and were skipped to keep this build fast —
   they already exist in your original site folder, so nothing to do for those.
   All 35 {VIN} folders are freshly rebuilt every time (they're small
   text files, not images) — always copy every one of them in, overwriting
@@ -30,9 +30,11 @@ HOW TO APPLY THIS UPDATE
 
 OPTIONAL CLEANUP — these files are no longer used by any listing and
 can be deleted from your site's assets/ folder if you want to tidy up:
-  - assets/2005-ford-f-150-king-ranch-crew-cab-short-bed-charcoal-beige.jpg
-  - assets/2005-ford-f-150-king-ranch-crew-cab-short-bed-charcoal-beige-2.jpg
-  - assets/2005-ford-f-150-king-ranch-crew-cab-short-bed-charcoal-beige-3.jpg
-  - assets/2005-ford-f-150-king-ranch-crew-cab-short-bed-charcoal-beige-4.jpg
+  - assets/2011-hyundai-sonata-gls-radiant-silver-metallic-photo-1.webp
+  - assets/2011-hyundai-sonata-gls-radiant-silver-metallic-photo-6.webp
+  - assets/2011-hyundai-sonata-gls-radiant-silver-metallic-photo-2.webp
+  - assets/2011-hyundai-sonata-gls-radiant-silver-metallic-photo-3.webp
+  - assets/2011-hyundai-sonata-gls-radiant-silver-metallic-photo-4.webp
+  - assets/2011-hyundai-sonata-gls-radiant-silver-metallic-photo-5.webp
 
 KEEP THE FOLDER STRUCTURE. index.html looks for assets/ files next to itself.
