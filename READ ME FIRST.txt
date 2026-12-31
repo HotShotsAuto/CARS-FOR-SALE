@@ -7,14 +7,14 @@ WHAT IS HERE
   favicon.ico/.png    your tab icon — copy in next to index.html
   sell-your-car/      the Sell or Trade Your Car page — copy the whole folder in
   assets/             photos and documents this build actually packed
-  {VIN}/index.html    36 folder(s), one per vehicle with a VIN —
+  {VIN}/index.html    35 folder(s), one per vehicle with a VIN —
                       each opens straight to that vehicle, e.g. yoursite.com/1FT.../
 
 THIS IS AN UPDATE, NOT A FRESH SITE
-  16 file(s) are new or changed and are included in assets/ here.
-  492 file(s) are unchanged and were skipped to keep this build fast —
+  0 file(s) are new or changed and are included in assets/ here.
+  504 file(s) are unchanged and were skipped to keep this build fast —
   they already exist in your original site folder, so nothing to do for those.
-  All 36 {VIN} folders are freshly rebuilt every time (they're small
+  All 35 {VIN} folders are freshly rebuilt every time (they're small
   text files, not images) — always copy every one of them in, overwriting
   what's there, even for vehicles whose photos didn't change.
 
@@ -30,7 +30,9 @@ HOW TO APPLY THIS UPDATE
 
 OPTIONAL CLEANUP — these files are no longer used by any listing and
 can be deleted from your site's assets/ folder if you want to tidy up:
-  - assets/2013-hyundai-elantra-gls-black-photo-2.webp
-  - assets/2013-hyundai-elantra-gls-black-photo-1.webp
+  - assets/2005-ford-f-150-king-ranch-crew-cab-short-bed-charcoal-beige.jpg
+  - assets/2005-ford-f-150-king-ranch-crew-cab-short-bed-charcoal-beige-2.jpg
+  - assets/2005-ford-f-150-king-ranch-crew-cab-short-bed-charcoal-beige-3.jpg
+  - assets/2005-ford-f-150-king-ranch-crew-cab-short-bed-charcoal-beige-4.jpg
 
 KEEP THE FOLDER STRUCTURE. index.html looks for assets/ files next to itself.
